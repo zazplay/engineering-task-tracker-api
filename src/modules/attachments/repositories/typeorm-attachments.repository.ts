@@ -1,7 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { paginate } from '../../../common/database/paginate.js';
 import { rethrowConstraintError } from '../../../common/database/pg-errors.js';
+import type { Page, PageRequest } from '../../../common/pagination/page.js';
 import {
   ConflictError,
   NotFoundError,
@@ -24,11 +26,13 @@ export class TypeOrmAttachmentsRepository implements IAttachmentsRepository {
     return this.attachments.findOneBy({ id });
   }
 
-  findByTask(taskId: string): Promise<Attachment[]> {
-    return this.attachments.find({
-      where: { taskId },
-      order: { createdAt: 'ASC', id: 'ASC' },
-    });
+  findByTask(taskId: string, page: PageRequest): Promise<Page<Attachment>> {
+    const query = this.attachments
+      .createQueryBuilder('attachment')
+      .where('attachment.taskId = :taskId', { taskId })
+      .orderBy('attachment.createdAt', 'ASC')
+      .addOrderBy('attachment.id', 'ASC');
+    return paginate(query, page);
   }
 
   async create(data: CreateAttachmentData): Promise<Attachment> {

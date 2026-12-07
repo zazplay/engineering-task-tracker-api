@@ -70,7 +70,7 @@ export class CreateTaskDto {
   priority?: TaskPriority;
 
   /**
-   * Must be a member of the project.
+   * A manager or member of the project (not a viewer).
    * @example "11111111-1111-4111-8111-000000000002"
    */
   @IsOptional()
@@ -115,7 +115,7 @@ export class UpdateTaskDto {
   priority?: TaskPriority;
 
   /**
-   * Must be a member of the project; `null` unassigns.
+   * A manager or member of the project (not a viewer); `null` unassigns.
    * @example "11111111-1111-4111-8111-000000000003"
    */
   @IsOptional()

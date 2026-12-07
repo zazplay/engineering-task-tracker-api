@@ -80,11 +80,21 @@ export class TypeOrmProjectsRepository implements IProjectsRepository {
     newOwnerId: string,
   ): Promise<Project | null> {
     try {
-      const result = await this.projects.update(
-        { id },
-        { ownerId: newOwnerId },
-      );
-      return result.affected ? this.findById(id) : null;
+      const transferred = await this.dataSource.transaction(async (manager) => {
+        const result = await manager
+          .getRepository(ProjectSchema)
+          .update({ id }, { ownerId: newOwnerId });
+        if (!result.affected) return false;
+        // The owner always manages the project.
+        await manager
+          .getRepository(ProjectMemberSchema)
+          .update(
+            { projectId: id, userId: newOwnerId },
+            { role: ProjectRole.Manager },
+          );
+        return true;
+      });
+      return transferred ? this.findById(id) : null;
     } catch (error) {
       // An unknown user fails the immediate owner FK before the deferred one.
       const notMember = () =>

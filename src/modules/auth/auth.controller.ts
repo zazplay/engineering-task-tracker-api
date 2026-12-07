@@ -6,9 +6,11 @@ import {
   HttpStatus,
   Inject,
   Post,
+  UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUserId } from '../../common/auth/current-user.decorator.js';
+import { LoginThrottlerGuard } from '../../common/auth/login-throttler.guard.js';
 import { Public } from '../../common/auth/public.decorator.js';
 import { ApiErrors } from '../../common/http/api-responses.decorator.js';
 import { BEARER_AUTH } from '../../common/swagger/swagger.setup.js';
@@ -26,6 +28,7 @@ export class AuthController {
   constructor(@Inject(AUTH_SERVICE) private readonly auth: IAuthService) {}
 
   @Public()
+  @UseGuards(LoginThrottlerGuard)
   @Post('login')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
@@ -36,6 +39,7 @@ export class AuthController {
   @ApiErrors({
     400: 'Invalid body',
     401: 'Wrong email or password, or the user is deactivated (`INVALID_CREDENTIALS`)',
+    429: 'More than 5 attempts per minute for this email (`TOO_MANY_REQUESTS`); see `Retry-After`',
   })
   login(@Body() dto: LoginDto): Promise<LoginResponseDto> {
     return this.auth.login(dto);

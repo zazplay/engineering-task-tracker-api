@@ -44,7 +44,7 @@ const TASK_NOT_FOUND = {
   404: 'Task not found or not in your projects (`TASK_NOT_FOUND`)',
 };
 const ASSIGNEE = {
-  422: 'The assignee is not a project member (`ASSIGNEE_NOT_MEMBER`) or the project is archived (`PROJECT_ARCHIVED`)',
+  422: 'The assignee is not a project member (`ASSIGNEE_NOT_MEMBER`) or is a viewer (`ASSIGNEE_IS_VIEWER`), or the project is archived (`PROJECT_ARCHIVED`)',
 };
 
 @ApiTags('Tasks')
@@ -121,7 +121,7 @@ export class TasksController {
   @ApiOperation({
     summary: 'Update a task',
     description:
-      'Change status, assignee, deadline or details. Send only the fields to change.',
+      'Change status, assignee, deadline or details. Send only the fields to change. Any status can be set: there is no fixed workflow.',
   })
   @ApiErrors({
     400: 'Invalid body',

@@ -68,7 +68,7 @@ export class UpdateProjectDto {
 
 export class TransferOwnershipDto {
   /**
-   * Must already be a member of the project.
+   * Must already be a member of the project; becomes a manager.
    * @example "11111111-1111-4111-8111-000000000002"
    */
   @IsUUID()

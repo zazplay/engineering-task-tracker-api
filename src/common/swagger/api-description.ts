@@ -12,7 +12,8 @@ are \`null\`. Lists are paged with \`page\` and \`pageSize\` and return
 \`{ items, total, page, pageSize }\`.
 
 **Errors** always look like \`{ statusCode, code, message, details? }\`;
-branch on \`code\`. Business logic is not implemented yet, so the endpoints
+branch on \`code\`. Request validation (\`400\`) runs before permission checks
+(\`403\`). Business logic is not implemented yet, so the endpoints
 answer \`501 NOT_IMPLEMENTED\` after validating the request.
 
 OpenAPI document: [JSON](/docs/json) · [YAML](/docs/yaml)

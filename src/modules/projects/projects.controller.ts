@@ -132,7 +132,8 @@ export class ProjectsController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Transfer ownership',
-    description: 'Owner only. The new owner must already be a member.',
+    description:
+      'Owner only. The new owner must already be a member and becomes a manager. Also allowed for archived projects, which still need an owner.',
   })
   @ApiErrors({
     400: 'Invalid body',

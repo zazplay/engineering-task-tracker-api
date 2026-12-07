@@ -20,7 +20,10 @@ export interface ITasksService {
     userId: string,
     query: MyTasksQueryDto,
   ): Promise<PageDto<TaskDto>>;
-  /** Members and managers; the user becomes the reporter. */
+  /**
+   * Members and managers; the user becomes the reporter. The assignee must
+   * be a manager or member (ASSIGNEE_IS_VIEWER otherwise).
+   */
   create(
     userId: string,
     projectId: string,

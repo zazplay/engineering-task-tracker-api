@@ -31,7 +31,7 @@ export interface IProjectsRepository {
   create(data: CreateProjectData): Promise<Project>;
   update(id: string, data: UpdateProjectData): Promise<Project | null>;
   /**
-   * Hands the project over to another member.
+   * Hands the project over to another member, who becomes a manager.
    * @throws BusinessRuleError NEW_OWNER_NOT_MEMBER
    */
   transferOwnership(id: string, newOwnerId: string): Promise<Project | null>;

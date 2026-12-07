@@ -166,10 +166,13 @@ describe('projects and members', () => {
       ),
     ).rejects.toMatchObject({ code: 'NEW_OWNER_NOT_MEMBER' });
 
-    await members.add(project.id, other.id, ProjectRole.Member);
+    await members.add(project.id, other.id, ProjectRole.Viewer);
     expect(
       (await projects.transferOwnership(project.id, other.id))?.ownerId,
     ).toBe(other.id);
+    expect(await members.find(project.id, other.id)).toMatchObject({
+      role: ProjectRole.Manager,
+    });
   });
 });
 

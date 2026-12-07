@@ -9,6 +9,7 @@ import {
   Param,
   ParseUUIDPipe,
   Post,
+  Query,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
@@ -18,12 +19,18 @@ import {
   ApiBody,
   ApiConsumes,
   ApiNoContentResponse,
-  ApiOkResponse,
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
 import { CurrentUserId } from '../../common/auth/current-user.decorator.js';
-import { ApiErrors } from '../../common/http/api-responses.decorator.js';
+import {
+  ApiErrors,
+  ApiPageResponse,
+} from '../../common/http/api-responses.decorator.js';
+import {
+  PaginationQueryDto,
+  type PageDto,
+} from '../../common/http/page.dto.js';
 import { BEARER_AUTH } from '../../common/swagger/swagger.setup.js';
 import { AttachmentDto } from './dto/attachment.dto.js';
 import {
@@ -65,13 +72,14 @@ export class AttachmentsController {
     summary: 'List task attachments',
     description: 'Oldest first.',
   })
-  @ApiOkResponse({ type: [AttachmentDto] })
+  @ApiPageResponse(AttachmentDto)
   @ApiErrors({ 400: 'taskId is not a UUID', ...TASK_NOT_FOUND })
   list(
     @CurrentUserId() userId: string,
     @Param('taskId', ParseUUIDPipe) taskId: string,
-  ): Promise<AttachmentDto[]> {
-    return this.attachments.list(userId, taskId);
+    @Query() query: PaginationQueryDto,
+  ): Promise<PageDto<AttachmentDto>> {
+    return this.attachments.list(userId, taskId, query);
   }
 
   @Post('tasks/:taskId/attachments')
@@ -92,7 +100,7 @@ export class AttachmentsController {
     },
   })
   @ApiErrors({
-    400: 'Send the file in the `file` field (`FILE_REQUIRED`)',
+    400: 'Send a non-empty file in the `file` field (`FILE_REQUIRED`, `FILE_EMPTY`)',
     403: 'Viewers can’t upload (`FORBIDDEN`)',
     ...TASK_NOT_FOUND,
     413: 'The file is larger than 25 MB (`PAYLOAD_TOO_LARGE`)',
@@ -107,6 +115,12 @@ export class AttachmentsController {
       throw new BadRequestException({
         code: 'FILE_REQUIRED',
         message: 'Send the file in the `file` field',
+      });
+    }
+    if (file.size === 0) {
+      throw new BadRequestException({
+        code: 'FILE_EMPTY',
+        message: 'The file is empty',
       });
     }
     return this.attachments.upload(userId, taskId, {
