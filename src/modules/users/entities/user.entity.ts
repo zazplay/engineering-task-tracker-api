@@ -1,7 +1,7 @@
-import { BaseEntity } from '../../../common/entities/base.entity.js';
+import { AuditableEntity } from '../../../common/entities/auditable.entity.js';
 
-export class User extends BaseEntity {
-  /** Unique, compared case-insensitively. */
+export class User extends AuditableEntity {
+  /** Unique; always stored in lower case, so comparison is case-insensitive. */
   email: string;
   fullName: string;
   /**

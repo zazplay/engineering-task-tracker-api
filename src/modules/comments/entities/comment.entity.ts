@@ -1,6 +1,6 @@
-import { BaseEntity } from '../../../common/entities/base.entity.js';
+import { AuditableEntity } from '../../../common/entities/auditable.entity.js';
 
-export class Comment extends BaseEntity {
+export class Comment extends AuditableEntity {
   taskId: string;
   authorId: string;
   body: string;
