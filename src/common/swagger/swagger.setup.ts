@@ -22,18 +22,21 @@ export function setupSwagger(app: INestApplication): void {
       BEARER_AUTH,
     )
     .addTag('Health', 'Liveness and readiness probes. No authentication.')
+    .addTag('Docs', 'This OpenAPI document. No authentication.')
     .build();
 
   const documentFactory = () => {
     const document = SwaggerModule.createDocument(app, config, {
-      // `projects_list`-style ids give readable method names in generated clients.
-      operationIdFactory: (controllerKey, methodKey) =>
-        `${controllerKey.replace(/Controller$/, '').toLowerCase()}_${methodKey}`,
+      // `projectMembers_list`-style ids give readable names in generated clients.
+      operationIdFactory: (controllerKey, methodKey) => {
+        const resource = controllerKey.replace(/Controller$/, '');
+        return `${resource.charAt(0).toLowerCase()}${resource.slice(1)}_${methodKey}`;
+      },
     });
     // The document is served outside Nest's router, so list its own route.
     document.paths[`/${DOCS_PATH}/json`] = {
       get: {
-        tags: ['Health'],
+        tags: ['Docs'],
         summary: 'This OpenAPI document (JSON)',
         operationId: 'docs_json',
         responses: { '200': { description: 'OpenAPI 3 document.' } },

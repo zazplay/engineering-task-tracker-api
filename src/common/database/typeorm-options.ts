@@ -9,6 +9,7 @@ export interface DatabaseSettings {
   password: string;
   name: string;
   ssl: boolean;
+  sslAllowSelfSigned: boolean;
   logging: boolean;
 }
 
@@ -25,7 +26,7 @@ export function buildTypeOrmOptions(db: DatabaseSettings): DataSourceOptions {
     username: db.user,
     password: db.password,
     database: db.name,
-    ssl: db.ssl ? { rejectUnauthorized: false } : false,
+    ssl: db.ssl ? { rejectUnauthorized: !db.sslAllowSelfSigned } : false,
     logging: db.logging,
     entities: ENTITY_SCHEMAS,
     migrations: [join(import.meta.dirname, 'migrations', '*.js')],

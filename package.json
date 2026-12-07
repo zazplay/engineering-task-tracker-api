@@ -1,8 +1,8 @@
 {
   "name": "engineering-task-tracker-api",
   "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "description": "REST API of a task tracker for engineering projects: NestJS, TypeScript, PostgreSQL, TypeORM, Swagger",
+  "author": "Віктор Жук",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -20,7 +20,7 @@
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "typeorm": "node --env-file-if-exists=.env ./node_modules/typeorm/cli.js -d dist/common/database/data-source.js",
-    "migration:generate": "npm run build && npm run typeorm -- migration:generate src/common/database/migrations/$npm_config_name",
+    "migration:generate": "npm run build && npm run typeorm -- migration:generate",
     "migration:run": "npm run build && npm run typeorm -- migration:run",
     "migration:revert": "npm run build && npm run typeorm -- migration:revert"
   },

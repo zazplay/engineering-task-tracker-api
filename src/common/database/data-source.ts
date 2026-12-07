@@ -16,6 +16,7 @@ export default new DataSource(
     password: env.DATABASE_PASSWORD,
     name: env.DATABASE_NAME,
     ssl: env.DATABASE_SSL,
+    sslAllowSelfSigned: env.DATABASE_SSL_ALLOW_SELF_SIGNED,
     logging: env.DATABASE_LOGGING,
   }),
 );

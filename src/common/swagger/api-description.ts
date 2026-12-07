@@ -10,13 +10,15 @@ members, tasks, file attachments (metadata only) and comments.
 
 | | |
 |---|---|
-| Base URL | \`http://localhost:3000/api\` (all endpoints below are relative to the server root) |
+| Base URL | The host serving this page (locally \`http://localhost:3000\`). Paths below are complete: every API path already starts with \`/api\` |
 | OpenAPI document | [\`/docs/json\`](/docs/json) (JSON), [\`/docs/yaml\`](/docs/yaml) (YAML): use it to generate a typed client |
 | Content type | \`application/json\` for requests and responses |
 
 ## Authentication
 
-Every endpoint except health checks requires a **JWT access token**:
+Get a token from \`POST /api/auth/login\` (email + password). Every other
+endpoint, except health checks and these docs, requires that **JWT access
+token**:
 
 \`\`\`
 Authorization: Bearer <access token>
