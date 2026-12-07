@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { HealthModule } from './common/health/health.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 import { AttachmentsModule } from './modules/attachments/attachments.module.js';
 import { CommentsModule } from './modules/comments/comments.module.js';
 import { ProjectsModule } from './modules/projects/projects.module.js';
@@ -18,6 +19,7 @@ import { DatabaseModule } from './common/database/database.module.js';
     }),
     DatabaseModule,
     HealthModule,
+    AuthModule,
     UsersModule,
     ProjectsModule,
     TasksModule,

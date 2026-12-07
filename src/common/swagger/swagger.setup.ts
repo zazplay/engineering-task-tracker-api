@@ -21,6 +21,13 @@ export function setupSwagger(app: INestApplication): void {
       },
       BEARER_AUTH,
     )
+    .addTag('Auth', 'Sign in and the current user.')
+    .addTag('Users', 'Find users, e.g. to add them to a project.')
+    .addTag('Projects', 'Projects the current user is a member of.')
+    .addTag('Project members', 'Who works on a project and with which role.')
+    .addTag('Tasks', 'Tasks of a project: status, assignee, deadline.')
+    .addTag('Comments', 'Discussion on a task.')
+    .addTag('Attachments', 'Files attached to a task (storage is mocked).')
     .addTag('Health', 'Liveness and readiness probes. No authentication.')
     .addTag('Docs', 'This OpenAPI document. No authentication.')
     .build();

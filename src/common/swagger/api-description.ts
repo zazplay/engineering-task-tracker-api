@@ -7,7 +7,12 @@ file attachments (metadata only) and comments.
 these docs are public.
 
 **Formats.** IDs are UUIDs, dates are ISO 8601 in UTC, empty optional fields
-are \`null\`.
+are \`null\`. Lists are paged with \`page\` and \`pageSize\` and return
+\`{ items, total, page, pageSize }\`.
+
+**Errors** always look like \`{ statusCode, code, message, details? }\`;
+branch on \`code\`. Business logic is not implemented yet, so the endpoints
+answer \`501 NOT_IMPLEMENTED\` after validating the request.
 
 OpenAPI document: [JSON](/docs/json) · [YAML](/docs/yaml)
 `;
