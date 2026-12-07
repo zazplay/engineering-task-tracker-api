@@ -2,6 +2,8 @@ import { Logger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import helmet from 'helmet';
+import { ApiExceptionFilter } from './common/http/exception.filter.js';
+import { validationExceptionFactory } from './common/http/validation.js';
 import { setupSwagger, DOCS_PATH } from './common/swagger/swagger.setup.js';
 import { AppModule } from './app.module.js';
 import type { Env } from './common/config/env.schema.js';
@@ -27,8 +29,10 @@ async function bootstrap() {
       whitelist: true,
       forbidNonWhitelisted: true,
       transform: true,
+      exceptionFactory: validationExceptionFactory,
     }),
   );
+  app.useGlobalFilters(new ApiExceptionFilter());
   app.enableShutdownHooks();
 
   if (config.get('SWAGGER_ENABLED', { infer: true })) {
