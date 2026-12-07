@@ -5,3 +5,6 @@ export enum TaskStatus {
   Done = 'done',
   Cancelled = 'cancelled',
 }
+
+// A task in one of these can't be overdue.
+export const CLOSED_TASK_STATUSES = [TaskStatus.Done, TaskStatus.Cancelled];

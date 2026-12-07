@@ -13,12 +13,7 @@ export const UserSchema = new EntitySchema<User>({
     ...auditableColumns('users'),
     email: { type: 'varchar', length: 254 },
     fullName: { name: 'full_name', type: 'varchar', length: 100 },
-    passwordHash: {
-      name: 'password_hash',
-      type: 'varchar',
-      length: 255,
-      select: false,
-    },
+    passwordHash: { name: 'password_hash', type: 'varchar', length: 255 },
     deactivatedAt: {
       name: 'deactivated_at',
       type: 'timestamptz',
