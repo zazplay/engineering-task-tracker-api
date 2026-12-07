@@ -1,6 +1,6 @@
-import { ProjectRole } from '../../../modules/projects/enums/project-role.enum.js';
-import { TaskPriority } from '../../../modules/tasks/enums/task-priority.enum.js';
-import { TaskStatus } from '../../../modules/tasks/enums/task-status.enum.js';
+import { ProjectRole } from '../../modules/projects/enums/project-role.enum.js';
+import { TaskPriority } from '../../modules/tasks/enums/task-priority.enum.js';
+import { TaskStatus } from '../../modules/tasks/enums/task-status.enum.js';
 
 // Fixed ids so the docs and the frontend can rely on them.
 export const SEED_PASSWORD = 'Password123!';

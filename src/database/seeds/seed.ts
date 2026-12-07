@@ -1,11 +1,11 @@
 import type { EntitySchema, EntityManager, ObjectLiteral } from 'typeorm';
-import { AttachmentSchema } from '../../../modules/attachments/repositories/attachment.schema.js';
-import { CommentSchema } from '../../../modules/comments/repositories/comment.schema.js';
-import { ProjectMemberSchema } from '../../../modules/projects/repositories/project-member.schema.js';
-import { ProjectSchema } from '../../../modules/projects/repositories/project.schema.js';
-import { TaskSchema } from '../../../modules/tasks/repositories/task.schema.js';
-import { UserSchema } from '../../../modules/users/repositories/user.schema.js';
-import { ScryptPasswordHasher } from '../../security/scrypt-password-hasher.js';
+import { AttachmentSchema } from '../../modules/attachments/repositories/attachment.schema.js';
+import { CommentSchema } from '../../modules/comments/repositories/comment.schema.js';
+import { ProjectMemberSchema } from '../../modules/projects/repositories/project-member.schema.js';
+import { ProjectSchema } from '../../modules/projects/repositories/project.schema.js';
+import { TaskSchema } from '../../modules/tasks/repositories/task.schema.js';
+import { UserSchema } from '../../modules/users/repositories/user.schema.js';
+import { ScryptPasswordHasher } from '../../common/security/scrypt-password-hasher.js';
 import dataSource from '../data-source.js';
 import {
   SEED_PASSWORD,
@@ -35,6 +35,9 @@ async function insertMissing<T extends ObjectLiteral>(
 }
 
 async function seed(): Promise<void> {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Refusing to seed a production database');
+  }
   await dataSource.initialize();
   const hasher = new ScryptPasswordHasher();
   const passwordHash = await hasher.hash(SEED_PASSWORD);

@@ -8,8 +8,8 @@ import { buildTypeOrmOptions } from './typeorm-options.js';
   imports: [
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService<Env, true>) =>
-        buildTypeOrmOptions({
+      useFactory: (config: ConfigService<Env, true>) => ({
+        ...buildTypeOrmOptions({
           host: config.get('DATABASE_HOST', { infer: true }),
           port: config.get('DATABASE_PORT', { infer: true }),
           user: config.get('DATABASE_USER', { infer: true }),
@@ -21,6 +21,9 @@ import { buildTypeOrmOptions } from './typeorm-options.js';
           }),
           logging: config.get('DATABASE_LOGGING', { infer: true }),
         }),
+        // Each feature module registers its own schemas via forFeature().
+        autoLoadEntities: true,
+      }),
     }),
   ],
 })
