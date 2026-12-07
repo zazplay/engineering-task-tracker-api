@@ -1,5 +1,7 @@
 # Engineering Task Tracker API
 
+[![CI](https://github.com/zazplay/engineering-task-tracker-api/actions/workflows/ci.yml/badge.svg)](https://github.com/zazplay/engineering-task-tracker-api/actions/workflows/ci.yml)
+
 Бекенд трекера задач для інженерних проєктів: користувачі працюють у проєктах,
 у проєкті є задачі зі статусом, виконавцем і дедлайном, до задач додаються
 файли (лише метадані) і коментарі.
@@ -70,6 +72,12 @@ Swagger UI описує 28 ендпоінтів API (плюс health-перев�
   клієнт орієнтується на стабільний `code` (`PROJECT_NOT_FOUND`,
   `ASSIGNEE_NOT_MEMBER`, …).
 - **Списки** повертають `{ items, total, page, pageSize }`.
+
+| Огляд і підключення | Ендпоінти, згруповані за ресурсами |
+| --- | --- |
+| ![Swagger: огляд](docs/screenshots/swagger-overview.jpg) | ![Swagger: ендпоінти](docs/screenshots/swagger-endpoints.jpg) |
+| **Фільтри списку задач** | **Коди помилок із прикладами** |
+| ![Swagger: фільтри задач](docs/screenshots/swagger-task-filters.jpg) | ![Swagger: помилки](docs/screenshots/swagger-errors.jpg) |
 
 ## Архітектура
 
@@ -149,6 +157,10 @@ npm run build
 
 Інтеграційні тести створюють чисту базу `task_tracker_test`, застосовують
 міграції й перевіряють обмеження, переклад помилок, фільтри задач і каскади.
+
+Повні результати тестів і перевірок — у [`docs/testing.md`](docs/testing.md).
+CI (GitHub Actions) на кожен push запускає лінтер, перевірку типів, збірку,
+інтеграційні тести й `docker compose up` з перевіркою API.
 
 | Скрипт | Що робить |
 | --- | --- |
