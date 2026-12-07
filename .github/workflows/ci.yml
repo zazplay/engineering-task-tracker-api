@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    name: Lint, build, integration tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: tracker
+          POSTGRES_PASSWORD: tracker
+          POSTGRES_DB: task_tracker_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tracker"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      DATABASE_HOST: localhost
+      DATABASE_PORT: 5432
+      DATABASE_USER: tracker
+      DATABASE_PASSWORD: tracker
+      DATABASE_NAME: task_tracker
+      TEST_DATABASE_NAME: task_tracker_test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc -p tsconfig.json --noEmit
+      - run: npm run build
+      - run: npm run test:integration
+
+  docker:
+    name: docker compose up
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start the stack
+        run: docker compose up --build --detach --wait --wait-timeout 180
+      - name: Check the API
+        run: |
+          set -euo pipefail
+          curl -fsS http://localhost:3000/health
+          curl -fsS http://localhost:3000/ready | grep -q '"status":"ok"'
+          operations=$(curl -fsS http://localhost:3000/docs/json \
+            | jq '[.paths[] | keys[]] | length')
+          echo "OpenAPI operations: $operations"
+          test "$operations" -ge 31
+          users=$(docker compose exec -T db \
+            psql -U tracker -d task_tracker -tAc 'select count(*) from users')
+          echo "Seeded users: $users"
+          test "$users" -eq 4
+          # Validation runs before the contract stub answers.
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+            -H 'content-type: application/json' -d '{}' \
+            http://localhost:3000/api/auth/login)" = 400
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs
+      - name: Stop
+        if: always()
+        run: docker compose down --volumes
