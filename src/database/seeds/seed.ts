@@ -17,6 +17,17 @@ import {
   userRows,
 } from './seed-data.js';
 
+// Seeded rows are created in the past and never edited since.
+function withUpdatedAt<T extends ObjectLiteral>(
+  schema: EntitySchema<T>,
+  row: T,
+): T {
+  const hasUpdatedAt = 'updatedAt' in schema.options.columns;
+  return hasUpdatedAt && row.createdAt && !row.updatedAt
+    ? { ...row, updatedAt: row.createdAt }
+    : row;
+}
+
 // Idempotent: rows that already exist (same id) are left untouched.
 async function insertMissing<T extends ObjectLiteral>(
   manager: EntityManager,
@@ -27,7 +38,7 @@ async function insertMissing<T extends ObjectLiteral>(
     .createQueryBuilder()
     .insert()
     .into(schema)
-    .values(rows)
+    .values(rows.map((row) => withUpdatedAt(schema, row)))
     .orIgnore()
     .execute();
   // RETURNING yields only the rows that were actually inserted.
