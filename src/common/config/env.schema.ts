@@ -9,6 +9,18 @@ export const envSchema = z.object({
     .enum(['development', 'test', 'production'])
     .default('development'),
   PORT: z.coerce.number().int().positive().default(3000),
+  /** Comma-separated list of origins allowed by CORS; empty disables CORS. */
+  CORS_ORIGINS: z
+    .string()
+    .default('')
+    .transform((value) =>
+      value
+        .split(',')
+        .map((origin) => origin.trim())
+        .filter(Boolean),
+    ),
+  /** Serves Swagger UI at `/docs` and the OpenAPI document at `/docs/json`. */
+  SWAGGER_ENABLED: z.stringbool().default(true),
 
   DATABASE_HOST: z.string().min(1).default('localhost'),
   DATABASE_PORT: z.coerce.number().int().positive().default(5432),
