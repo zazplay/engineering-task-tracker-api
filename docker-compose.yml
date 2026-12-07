@@ -1,0 +1,41 @@
+name: engineering-task-tracker
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tracker
+      POSTGRES_PASSWORD: tracker
+      POSTGRES_DB: task_tracker
+    ports:
+      # 5433 on the host, so a local PostgreSQL on 5432 doesn't clash.
+      - '5433:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U tracker -d task_tracker']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # A demo setup: Swagger on, seed data loaded.
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_USER: tracker
+      DATABASE_PASSWORD: tracker
+      DATABASE_NAME: task_tracker
+      CORS_ORIGINS: http://localhost:5173
+      SEED: 'true'
+    ports:
+      - '3000:3000'
+
+volumes:
+  db-data:
