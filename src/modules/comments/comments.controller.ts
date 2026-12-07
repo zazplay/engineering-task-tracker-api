@@ -76,6 +76,7 @@ export class CommentsController {
     400: 'Invalid body',
     403: 'Viewers can’t comment (`FORBIDDEN`)',
     ...TASK_NOT_FOUND,
+    422: 'The project is archived (`PROJECT_ARCHIVED`)',
   })
   create(
     @CurrentUserId() userId: string,
@@ -91,6 +92,7 @@ export class CommentsController {
     400: 'Invalid body',
     403: 'Only the author can edit the comment (`FORBIDDEN`)',
     ...COMMENT_NOT_FOUND,
+    422: 'The project is archived (`PROJECT_ARCHIVED`)',
   })
   update(
     @CurrentUserId() userId: string,
@@ -111,6 +113,7 @@ export class CommentsController {
     400: 'Invalid id in the path',
     403: 'Only the author or a manager can delete the comment (`FORBIDDEN`)',
     ...COMMENT_NOT_FOUND,
+    422: 'The project is archived (`PROJECT_ARCHIVED`)',
   })
   delete(
     @CurrentUserId() userId: string,

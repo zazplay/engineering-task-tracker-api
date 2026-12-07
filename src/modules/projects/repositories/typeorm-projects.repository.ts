@@ -86,12 +86,15 @@ export class TypeOrmProjectsRepository implements IProjectsRepository {
       );
       return result.affected ? this.findById(id) : null;
     } catch (error) {
+      // An unknown user fails the immediate owner FK before the deferred one.
+      const notMember = () =>
+        new BusinessRuleError(
+          'NEW_OWNER_NOT_MEMBER',
+          'The new owner must be a member of the project',
+        );
       rethrowConstraintError(error, {
-        fk_projects_owner_membership: () =>
-          new BusinessRuleError(
-            'NEW_OWNER_NOT_MEMBER',
-            'The new owner must be a member of the project',
-          ),
+        fk_projects_owner_id: notMember,
+        fk_projects_owner_membership: notMember,
       });
     }
   }

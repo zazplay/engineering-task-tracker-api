@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
+import { BearerTokenGuard } from './common/auth/bearer-token.guard.js';
 import { HealthModule } from './common/health/health.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { AttachmentsModule } from './modules/attachments/attachments.module.js';
@@ -26,5 +28,6 @@ import { DatabaseModule } from './common/database/database.module.js';
     CommentsModule,
     AttachmentsModule,
   ],
+  providers: [{ provide: APP_GUARD, useClass: BearerTokenGuard }],
 })
 export class AppModule {}

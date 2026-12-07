@@ -1,4 +1,4 @@
-import { IsEnum, IsOptional, IsUUID } from 'class-validator';
+import { IsEmail, IsEnum, MaxLength, ValidateIf } from 'class-validator';
 import { UserSummaryDto } from '../../users/dto/user.dto.js';
 import { ProjectRole } from '../enums/project-role.enum.js';
 
@@ -7,16 +7,21 @@ export class ProjectMemberDto {
   role: ProjectRole;
   /** `true` for the project owner (always a `manager`). */
   isOwner: boolean;
+  /** @example "2026-10-08T09:15:00.000Z" */
   joinedAt: Date;
 }
 
 export class AddProjectMemberDto {
-  /** @example "11111111-1111-4111-8111-000000000004" */
-  @IsUUID()
-  userId: string;
+  /**
+   * Email of a registered user, case-insensitive.
+   * @example "taras.bondar@example.com"
+   */
+  @IsEmail()
+  @MaxLength(254)
+  email: string;
 
   /** Defaults to `member`. */
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsEnum(ProjectRole)
   role?: ProjectRole;
 }

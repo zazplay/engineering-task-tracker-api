@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import {
   IsBoolean,
@@ -27,8 +28,11 @@ export class ProjectDto {
   /** Role of the current user in this project. */
   myRole: ProjectRole;
   /** Archived projects are read-only; `null` while active. */
+  @ApiProperty({ type: Date, nullable: true, example: null })
   archivedAt: Date | null;
+  /** @example "2026-10-08T09:15:00.000Z" */
   createdAt: Date;
+  /** @example "2026-12-01T14:42:00.000Z" */
   updatedAt: Date;
 }
 

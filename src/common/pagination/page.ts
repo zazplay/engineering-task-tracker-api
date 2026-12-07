@@ -1,5 +1,5 @@
 export interface PageRequest {
-  /** 1-based. */
+  /** 1-based; page * pageSize must stay a safe integer. */
   page: number;
   pageSize: number;
 }

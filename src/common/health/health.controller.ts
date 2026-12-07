@@ -1,4 +1,5 @@
 import { Controller, Get } from '@nestjs/common';
+import { Public } from '../auth/public.decorator.js';
 import {
   ApiOkResponse,
   ApiOperation,
@@ -12,6 +13,7 @@ import {
 } from '@nestjs/terminus';
 
 @ApiTags('Health')
+@Public()
 @Controller()
 export class HealthController {
   constructor(

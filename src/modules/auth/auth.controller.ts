@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUserId } from '../../common/auth/current-user.decorator.js';
+import { Public } from '../../common/auth/public.decorator.js';
 import { ApiErrors } from '../../common/http/api-responses.decorator.js';
 import { BEARER_AUTH } from '../../common/swagger/swagger.setup.js';
 import { UserDto } from '../users/dto/user.dto.js';
@@ -24,6 +25,7 @@ import {
 export class AuthController {
   constructor(@Inject(AUTH_SERVICE) private readonly auth: IAuthService) {}
 
+  @Public()
   @Post('login')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({

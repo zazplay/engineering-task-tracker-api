@@ -74,12 +74,16 @@ export class ProjectMembersController {
   }
 
   @Post()
-  @ApiOperation({ summary: 'Add a member', description: 'Managers only.' })
+  @ApiOperation({
+    summary: 'Add a member',
+    description: 'Managers only. The user is found by email.',
+  })
   @ApiErrors({
     400: 'Invalid body',
     403: 'Only managers can add members (`FORBIDDEN`)',
-    404: 'Project or user not found (`USER_NOT_FOUND`)',
+    404: 'No registered user with this email (`USER_NOT_FOUND`)',
     409: 'The user is already a member (`ALREADY_MEMBER`)',
+    422: 'The project is archived (`PROJECT_ARCHIVED`)',
   })
   add(
     @CurrentUserId() userId: string,
@@ -98,7 +102,7 @@ export class ProjectMembersController {
     400: 'Invalid body',
     403: 'Only managers can change roles (`FORBIDDEN`)',
     ...MEMBER_NOT_FOUND,
-    422: 'The owner must stay a manager (`OWNER_ROLE_FIXED`)',
+    422: 'The owner must stay a manager (`OWNER_ROLE_FIXED`) or the project is archived (`PROJECT_ARCHIVED`)',
   })
   updateRole(
     @CurrentUserId() userId: string,
@@ -118,9 +122,10 @@ export class ProjectMembersController {
   })
   @ApiNoContentResponse({ description: 'Removed' })
   @ApiErrors({
+    400: 'Invalid id in the path',
     403: 'Only managers can remove other members (`FORBIDDEN`)',
     ...MEMBER_NOT_FOUND,
-    422: 'Transfer ownership before removing the owner (`OWNER_CANNOT_LEAVE`)',
+    422: 'Transfer ownership before removing the owner (`OWNER_CANNOT_LEAVE`) or the project is archived (`PROJECT_ARCHIVED`)',
   })
   remove(
     @CurrentUserId() userId: string,

@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { UserSummaryDto } from '../../users/dto/user.dto.js';
 
 export class AttachmentDto {
@@ -9,7 +10,11 @@ export class AttachmentDto {
   fileName: string;
   /** @example "image/vnd.dwg" */
   contentType: string;
-  /** @example 18734592 */
+  @ApiProperty({
+    type: 'integer',
+    example: 18734592,
+    description: 'Size in bytes.',
+  })
   sizeBytes: number;
   uploadedBy: UserSummaryDto;
   /**
@@ -17,6 +22,7 @@ export class AttachmentDto {
    * @example "https://files.example.com/tasks/33333333-3333-4333-8333-000000000002/pier-foundations-v2.dwg"
    */
   downloadUrl: string;
+  /** @example "2026-10-08T09:15:00.000Z" */
   createdAt: Date;
 }
 

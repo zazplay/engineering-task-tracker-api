@@ -31,7 +31,8 @@ import {
   type IAttachmentsService,
 } from './interfaces/attachments-service.interface.js';
 
-const MAX_FILE_SIZE = 100 * 1024 * 1024;
+// Files are buffered in memory: keep the limit low until real storage exists.
+const MAX_FILE_SIZE = 25 * 1024 * 1024;
 const TASK_NOT_FOUND = {
   404: 'Task not found or not in your projects (`TASK_NOT_FOUND`)',
 };
@@ -75,12 +76,12 @@ export class AttachmentsController {
 
   @Post('tasks/:taskId/attachments')
   @UseInterceptors(
-    FileInterceptor('file', { limits: { fileSize: MAX_FILE_SIZE } }),
+    FileInterceptor('file', { limits: { fileSize: MAX_FILE_SIZE, files: 1 } }),
   )
   @ApiOperation({
     summary: 'Upload an attachment',
     description:
-      '`multipart/form-data` with one `file` field, up to 100 MB. Managers and members. File storage is mocked: only metadata is kept.',
+      '`multipart/form-data` with one `file` field, up to 25 MB. Managers and members. File storage is mocked: only metadata is kept.',
   })
   @ApiConsumes('multipart/form-data')
   @ApiBody({
@@ -91,10 +92,11 @@ export class AttachmentsController {
     },
   })
   @ApiErrors({
-    400: 'No file in the `file` field (`FILE_REQUIRED`)',
+    400: 'Send the file in the `file` field (`FILE_REQUIRED`)',
     403: 'Viewers can’t upload (`FORBIDDEN`)',
     ...TASK_NOT_FOUND,
-    413: 'The file is larger than 100 MB (`PAYLOAD_TOO_LARGE`)',
+    413: 'The file is larger than 25 MB (`PAYLOAD_TOO_LARGE`)',
+    422: 'The project is archived (`PROJECT_ARCHIVED`)',
   })
   upload(
     @CurrentUserId() userId: string,
@@ -139,6 +141,7 @@ export class AttachmentsController {
     400: 'Invalid id in the path',
     403: 'Only the uploader or a manager can delete the file (`FORBIDDEN`)',
     ...ATTACHMENT_NOT_FOUND,
+    422: 'The project is archived (`PROJECT_ARCHIVED`)',
   })
   delete(
     @CurrentUserId() userId: string,

@@ -147,6 +147,13 @@ describe('projects and members', () => {
       projects.transferOwnership(project.id, other.id),
     ).rejects.toMatchObject({ code: 'NEW_OWNER_NOT_MEMBER' });
 
+    await expect(
+      projects.transferOwnership(
+        project.id,
+        '00000000-0000-4000-8000-000000000000',
+      ),
+    ).rejects.toMatchObject({ code: 'NEW_OWNER_NOT_MEMBER' });
+
     await members.add(project.id, other.id, ProjectRole.Member);
     expect(
       (await projects.transferOwnership(project.id, other.id))?.ownerId,

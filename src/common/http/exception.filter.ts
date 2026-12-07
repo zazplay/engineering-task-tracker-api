@@ -16,11 +16,14 @@ import {
 import { DEFAULT_ERROR_CODES } from './error-codes.js';
 import type { ErrorResponseDto } from './error-response.dto.js';
 
-const DOMAIN_STATUS = new Map<Function, number>([
-  [NotFoundError, HttpStatus.NOT_FOUND],
-  [ConflictError, HttpStatus.CONFLICT],
-  [BusinessRuleError, HttpStatus.UNPROCESSABLE_ENTITY],
-]);
+function domainStatus(error: DomainError): number {
+  if (error instanceof NotFoundError) return HttpStatus.NOT_FOUND;
+  if (error instanceof ConflictError) return HttpStatus.CONFLICT;
+  if (error instanceof BusinessRuleError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  return HttpStatus.BAD_REQUEST;
+}
 
 // Every error leaves the API as ErrorResponseDto.
 @Catch()
@@ -39,8 +42,7 @@ export class ApiExceptionFilter implements ExceptionFilter {
   private toBody(exception: unknown): ErrorResponseDto {
     if (exception instanceof DomainError) {
       return {
-        statusCode:
-          DOMAIN_STATUS.get(exception.constructor) ?? HttpStatus.BAD_REQUEST,
+        statusCode: domainStatus(exception),
         code: exception.code,
         message: exception.message,
       };
@@ -59,8 +61,9 @@ export class ApiExceptionFilter implements ExceptionFilter {
           DEFAULT_ERROR_CODES[statusCode] ??
           (HttpStatus[statusCode] as string | undefined) ??
           'ERROR',
-        message:
-          typeof custom.message === 'string'
+        message: Array.isArray(custom.message)
+          ? (custom.message as string[]).join('; ')
+          : typeof custom.message === 'string'
             ? custom.message
             : exception.message,
         ...(custom.details && { details: custom.details }),

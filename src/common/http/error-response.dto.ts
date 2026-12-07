@@ -1,3 +1,5 @@
+import { ApiProperty } from '@nestjs/swagger';
+
 export class ErrorDetailDto {
   /** @example "title" */
   field: string;
@@ -7,7 +9,7 @@ export class ErrorDetailDto {
 
 /** Body of every error response. */
 export class ErrorResponseDto {
-  /** @example 404 */
+  @ApiProperty({ type: 'integer', example: 404 })
   statusCode: number;
   /**
    * Stable, machine-readable code; safe to branch on in the client.
@@ -16,6 +18,6 @@ export class ErrorResponseDto {
   code: string;
   /** @example "Project not found" */
   message: string;
-  /** Per-field problems; only for `VALIDATION_FAILED`. */
+  /** Per-field problems when the request body or query fails validation. */
   details?: ErrorDetailDto[];
 }

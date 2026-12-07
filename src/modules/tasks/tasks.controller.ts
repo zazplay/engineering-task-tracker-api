@@ -44,7 +44,7 @@ const TASK_NOT_FOUND = {
   404: 'Task not found or not in your projects (`TASK_NOT_FOUND`)',
 };
 const ASSIGNEE = {
-  422: 'The assignee is not a project member (`ASSIGNEE_NOT_MEMBER`)',
+  422: 'The assignee is not a project member (`ASSIGNEE_NOT_MEMBER`) or the project is archived (`PROJECT_ARCHIVED`)',
 };
 
 @ApiTags('Tasks')
@@ -149,6 +149,7 @@ export class TasksController {
     400: 'Invalid id in the path',
     403: 'Only managers or the reporter can delete the task (`FORBIDDEN`)',
     ...TASK_NOT_FOUND,
+    422: 'The project is archived (`PROJECT_ARCHIVED`)',
   })
   delete(
     @CurrentUserId() userId: string,

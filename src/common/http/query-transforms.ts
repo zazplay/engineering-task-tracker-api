@@ -1,8 +1,10 @@
 import { Transform } from 'class-transformer';
 
-/** `?flag=true` → true; anything else → false. */
+/** `true`/`false` become booleans; anything else is left for @IsBoolean to reject. */
 export const ToBoolean = () =>
-  Transform(({ value }) => value === true || value === 'true');
+  Transform(({ value }) =>
+    value === 'true' ? true : value === 'false' ? false : value,
+  );
 
 /** `?x=a&x=b` and `?x=a,b` → ['a', 'b']. */
 export const ToArray = () =>

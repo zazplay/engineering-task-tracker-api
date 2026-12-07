@@ -119,7 +119,7 @@ export class ProjectsController {
     400: 'Invalid id in the path',
     403: 'Only managers can archive the project (`FORBIDDEN`)',
     ...NOT_FOUND,
-    409: 'Already archived (`PROJECT_ARCHIVED`)',
+    409: 'The project is already archived (`PROJECT_ALREADY_ARCHIVED`)',
   })
   archive(
     @CurrentUserId() userId: string,

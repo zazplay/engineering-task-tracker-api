@@ -7,14 +7,9 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import {
-  ApiErrors,
-  ApiPageResponse,
-} from '../../common/http/api-responses.decorator.js';
-import type { PageDto } from '../../common/http/page.dto.js';
+import { ApiErrors } from '../../common/http/api-responses.decorator.js';
 import { BEARER_AUTH } from '../../common/swagger/swagger.setup.js';
-import { UserDto, UserSummaryDto } from './dto/user.dto.js';
-import { UsersQueryDto } from './dto/users-query.dto.js';
+import { UserDto } from './dto/user.dto.js';
 import {
   USERS_SERVICE,
   type IUsersService,
@@ -29,17 +24,6 @@ import {
 @Controller('users')
 export class UsersController {
   constructor(@Inject(USERS_SERVICE) private readonly users: IUsersService) {}
-
-  @Get()
-  @ApiOperation({
-    summary: 'Search users',
-    description: 'Active users by name or email, e.g. to add a project member.',
-  })
-  @ApiPageResponse(UserSummaryDto)
-  @ApiErrors({ 400: 'Invalid query parameters' })
-  search(@Query() query: UsersQueryDto): Promise<PageDto<UserSummaryDto>> {
-    return this.users.search(query);
-  }
 
   @Get(':userId')
   @ApiOperation({ summary: 'Get a user' })

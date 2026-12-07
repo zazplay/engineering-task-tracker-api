@@ -7,7 +7,36 @@ import {
 } from '@nestjs/swagger';
 import { DEFAULT_ERROR_CODES } from './error-codes.js';
 import { ErrorResponseDto } from './error-response.dto.js';
+import { NOT_IMPLEMENTED_MESSAGE } from './not-implemented.js';
 import { PageDto } from './page.dto.js';
+
+// What the API actually returns for the documented status.
+function errorExample(statusCode: number, code: string, description: string) {
+  if (statusCode === 501) {
+    return { statusCode, code, message: NOT_IMPLEMENTED_MESSAGE };
+  }
+  if (code === 'VALIDATION_FAILED' && /UUID|path/.test(description)) {
+    return {
+      statusCode,
+      code,
+      message: 'Validation failed (uuid is expected)',
+    };
+  }
+  if (code === 'VALIDATION_FAILED') {
+    return {
+      statusCode,
+      code,
+      message: 'Request validation failed',
+      details: [
+        {
+          field: 'title',
+          message: 'title must be shorter than or equal to 255 characters',
+        },
+      ],
+    };
+  }
+  return { statusCode, code, message: description.split(' (`')[0] };
+}
 
 /**
  * Documents error responses: `{ 404: 'Project not found (`PROJECT_NOT_FOUND`)' }`.
@@ -23,7 +52,7 @@ export function ApiErrors(errors: Record<number, string>) {
         status: statusCode,
         description,
         type: ErrorResponseDto,
-        example: { statusCode, code, message: description.split(' (')[0] },
+        example: errorExample(statusCode, code, description),
       });
     }),
   );

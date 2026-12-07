@@ -15,7 +15,9 @@ export class CommentDto {
   body: string;
   /** `true` if the comment was edited after posting. */
   isEdited: boolean;
+  /** @example "2026-10-08T09:15:00.000Z" */
   createdAt: Date;
+  /** @example "2026-12-01T14:42:00.000Z" */
   updatedAt: Date;
 }
 
