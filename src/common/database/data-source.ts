@@ -2,10 +2,7 @@ import { DataSource } from 'typeorm';
 import { validateEnv } from '../config/env.schema.js';
 import { buildTypeOrmOptions } from './typeorm-options.js';
 
-/**
- * DataSource for the TypeORM CLI (migrations). Runs from the compiled `dist`
- * output; environment variables are loaded with `node --env-file`.
- */
+// For the TypeORM CLI only (see `npm run typeorm`).
 const env = validateEnv(process.env);
 
 export default new DataSource(

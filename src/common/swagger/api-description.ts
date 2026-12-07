@@ -1,7 +1,3 @@
-/**
- * Introduction shown at the top of Swagger UI. Written for frontend
- * developers: everything needed to call the API without asking backend.
- */
 export const API_DESCRIPTION = `
 REST API of a small task tracker for engineering projects: projects, their
 members, tasks, file attachments (metadata only) and comments.

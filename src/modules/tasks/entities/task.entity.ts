@@ -8,10 +8,7 @@ export class Task extends AuditableEntity {
   description: string | null;
   status: TaskStatus;
   priority: TaskPriority;
-  /** User who created the task. */
   reporterId: string;
-  /** Assigned project member; `null` while unassigned. */
   assigneeId: string | null;
-  /** Deadline as an instant (`timestamptz`, UTC); `null` when the task has none. */
   dueDate: Date | null;
 }

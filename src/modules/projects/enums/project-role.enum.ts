@@ -1,7 +1,4 @@
-/**
- * Role of a member inside a single project. Ownership is not a role: the
- * single owner is `Project.ownerId` (and is also a member, as `Manager`).
- */
+// The owner is Project.ownerId, not a role.
 export enum ProjectRole {
   Manager = 'manager',
   Member = 'member',

@@ -12,7 +12,7 @@ async function bootstrap() {
 
   app.use(
     helmet({
-      // Plain-HTTP local and Docker setups must not be upgraded to HTTPS.
+      // Otherwise the browser upgrades plain-HTTP requests to HTTPS.
       contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } },
     }),
   );
@@ -21,7 +21,6 @@ async function bootstrap() {
     app.enableCors({ origin: corsOrigins });
   }
 
-  // Probes stay at the root (`/health`, `/ready`) for load balancers.
   app.setGlobalPrefix('api', { exclude: ['health', 'ready'] });
   app.useGlobalPipes(
     new ValidationPipe({

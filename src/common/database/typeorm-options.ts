@@ -13,11 +13,6 @@ export interface DatabaseSettings {
   logging: boolean;
 }
 
-/**
- * Single source of TypeORM options, shared by the Nest application and the
- * TypeORM CLI (`data-source.ts`), so migrations run against exactly the same
- * configuration as the app.
- */
 export function buildTypeOrmOptions(db: DatabaseSettings): DataSourceOptions {
   return {
     type: 'postgres',
@@ -31,7 +26,6 @@ export function buildTypeOrmOptions(db: DatabaseSettings): DataSourceOptions {
     entities: ENTITY_SCHEMAS,
     migrations: [join(import.meta.dirname, 'migrations', '*.js')],
     migrationsTableName: 'migrations',
-    // The schema is owned by migrations only.
     synchronize: false,
   };
 }

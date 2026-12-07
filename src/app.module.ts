@@ -6,7 +6,11 @@ import { DatabaseModule } from './common/database/database.module.js';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, cache: true, validate: validateEnv }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      cache: true,
+      validate: validateEnv,
+    }),
     DatabaseModule,
     HealthModule,
   ],
