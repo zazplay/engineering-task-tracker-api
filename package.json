@@ -2,7 +2,7 @@
   "name": "engineering-task-tracker-api",
   "version": "0.0.1",
   "description": "REST API of a task tracker for engineering projects: NestJS, TypeScript, PostgreSQL, TypeORM, Swagger",
-  "author": "\u0412\u0456\u043a\u0442\u043e\u0440 \u0416\u0443\u043a",
+  "author": "Віктор Жук",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -23,7 +23,8 @@
     "migration:generate": "npm run build && npm run typeorm -- migration:generate",
     "migration:run": "npm run build && npm run typeorm -- migration:run",
     "migration:revert": "npm run build && npm run typeorm -- migration:revert",
-    "seed": "npm run build && node --env-file-if-exists=.env dist/common/database/seeds/seed.js"
+    "seed": "npm run build && node --env-file-if-exists=.env dist/common/database/seeds/seed.js",
+    "test:integration": "vitest run --config vitest.config.integration.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
