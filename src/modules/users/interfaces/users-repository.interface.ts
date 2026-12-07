@@ -15,6 +15,11 @@ export interface UpdateUserData {
 
 export interface IUsersRepository {
   findById(id: string): Promise<User | null>;
+  /**
+   * One query for many users, e.g. the authors on a page of tasks.
+   * Unknown ids are skipped; order is not guaranteed.
+   */
+  findByIds(ids: readonly string[]): Promise<User[]>;
   /** Case-insensitive. */
   findByEmail(email: string): Promise<User | null>;
   /** @throws ConflictError EMAIL_TAKEN */

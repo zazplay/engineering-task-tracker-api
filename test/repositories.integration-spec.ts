@@ -77,6 +77,18 @@ describe('users', () => {
     ).rejects.toMatchObject({ code: 'EMAIL_TAKEN' });
   });
 
+  it('loads many users in one call', async () => {
+    const [a, b] = [await newUser(), await newUser()];
+    const found = await users.findByIds([
+      a.id,
+      b.id,
+      a.id,
+      '00000000-0000-4000-8000-000000000000',
+    ]);
+    expect(found.map((u) => u.id).sort()).toEqual([a.id, b.id].sort());
+    expect(await users.findByIds([])).toEqual([]);
+  });
+
   it('deactivates once', async () => {
     const user = await newUser();
     expect(await users.deactivate(user.id)).toBe(true);

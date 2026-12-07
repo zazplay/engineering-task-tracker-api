@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { IsNull, Repository } from 'typeorm';
+import { In, IsNull, Repository } from 'typeorm';
 import { rethrowConstraintError } from '../../../common/database/pg-errors.js';
 import { ConflictError } from '../../../common/errors/domain-errors.js';
 import { User } from '../entities/user.entity.js';
@@ -19,6 +19,12 @@ export class TypeOrmUsersRepository implements IUsersRepository {
 
   findById(id: string): Promise<User | null> {
     return this.users.findOneBy({ id });
+  }
+
+  findByIds(ids: readonly string[]): Promise<User[]> {
+    const unique = [...new Set(ids)];
+    if (unique.length === 0) return Promise.resolve([]);
+    return this.users.findBy({ id: In(unique) });
   }
 
   findByEmail(email: string): Promise<User | null> {
