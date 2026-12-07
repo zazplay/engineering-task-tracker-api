@@ -27,5 +27,8 @@ export function buildTypeOrmOptions(db: DatabaseSettings): DataSourceOptions {
     migrations: [join(import.meta.dirname, 'migrations', '*.js')],
     migrationsTableName: 'migrations',
     synchronize: false,
+    // gen_random_uuid() is built into PostgreSQL 13+, no extension needed.
+    uuidExtension: 'pgcrypto',
+    installExtensions: false,
   };
 }

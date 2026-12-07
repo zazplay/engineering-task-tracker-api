@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="790" viewBox="0 0 1720 790" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40" y="36" font-size="22" font-weight="700" fill="#0f172a" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">Engineering Task Tracker — database schema</text>
+<g transform="translate(0,60)">
+<path d="M370,300 L420,300 L420,149.0 L470,149.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<circle cx="370" cy="300" r="4" fill="#dc2626"/>
+<path d="M460,142.0 L470,149.0 L460,156.0" stroke="#dc2626" stroke-width="2" fill="none"/>
+<rect x="373" y="213" width="45" height="17" rx="3" fill="#ffffff"/>
+<text x="378" y="225" font-size="11.5" fill="#dc2626" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">owner</text>
+<path d="M370,345 L440,345 L440,485.0 L470,485.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+<circle cx="370" cy="345" r="4" fill="#2563eb"/>
+<path d="M460,478.0 L470,485.0 L460,492.0" stroke="#2563eb" stroke-width="2" fill="none"/>
+<rect x="373" y="398" width="52" height="17" rx="3" fill="#ffffff"/>
+<text x="378" y="410" font-size="11.5" fill="#2563eb" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">member</text>
+<path d="M560,236 L560,420" fill="none" stroke="#2563eb" stroke-width="2"/>
+<circle cx="560" cy="236" r="4" fill="#2563eb"/>
+<path d="M553,410 L560,420 L567,410 M560,410 L560,420" stroke="#2563eb" stroke-width="2" fill="none"/>
+<rect x="563" y="288" width="59" height="17" rx="3" fill="#ffffff"/>
+<text x="568" y="300" font-size="11.5" fill="#2563eb" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">members</text>
+<path d="M800,83.0 L850,83.0 L850,265.0 L900,265.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+<circle cx="800" cy="83.0" r="4" fill="#2563eb"/>
+<path d="M890,258.0 L900,265.0 L890,272.0" stroke="#2563eb" stroke-width="2" fill="none"/>
+<rect x="803" y="163" width="45" height="17" rx="3" fill="#ffffff"/>
+<text x="808" y="175" font-size="11.5" fill="#2563eb" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">tasks</text>
+<path d="M800,475 L860,475 L860,397.0 L900,397.0" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="800" cy="475" r="4" fill="#64748b"/>
+<path d="M890,390.0 L900,397.0 L890,404.0" stroke="#64748b" stroke-width="2" fill="none"/>
+<rect x="803" y="488" width="129" height="17" rx="3" fill="#ffffff"/>
+<text x="808" y="500" font-size="11.5" fill="#64748b" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">assignee (member)</text>
+<path d="M150,456 L150,600 L1000,600 L1000,484" fill="none" stroke="#dc2626" stroke-width="2"/>
+<circle cx="150" cy="456" r="4" fill="#dc2626"/>
+<path d="M993,494 L1000,484 L1007,494 M1000,494 L1000,484" stroke="#dc2626" stroke-width="2" fill="none"/>
+<rect x="695" y="581" width="66" height="17" rx="3" fill="#ffffff"/>
+<text x="700" y="593" font-size="11.5" fill="#dc2626" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">reporter</text>
+<path d="M1230,243.0 L1280,243.0 L1280,105.0 L1330,105.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+<circle cx="1230" cy="243.0" r="4" fill="#2563eb"/>
+<path d="M1320,98.0 L1330,105.0 L1320,112.0" stroke="#2563eb" stroke-width="2" fill="none"/>
+<rect x="1233" y="158" width="66" height="17" rx="3" fill="#ffffff"/>
+<text x="1238" y="170" font-size="11.5" fill="#2563eb" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">comments</text>
+<path d="M1230,290 L1300,290 L1300,395.0 L1330,395.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+<circle cx="1230" cy="290" r="4" fill="#2563eb"/>
+<path d="M1320,388.0 L1330,395.0 L1320,402.0" stroke="#2563eb" stroke-width="2" fill="none"/>
+<rect x="1233" y="333" width="87" height="17" rx="3" fill="#ffffff"/>
+<text x="1238" y="345" font-size="11.5" fill="#2563eb" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">attachments</text>
+<path d="M250,260 L250,15 L1690,15 L1690,127.0 L1660,127.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<circle cx="250" cy="260" r="4" fill="#dc2626"/>
+<path d="M1670,120.0 L1660,127.0 L1670,134.0" stroke="#dc2626" stroke-width="2" fill="none"/>
+<rect x="895" y="-4" width="52" height="17" rx="3" fill="#ffffff"/>
+<text x="900" y="8" font-size="11.5" fill="#dc2626" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">author</text>
+<path d="M260,456 L260,640 L1690,640 L1690,417.0 L1660,417.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<circle cx="260" cy="456" r="4" fill="#dc2626"/>
+<path d="M1670,410.0 L1660,417.0 L1670,424.0" stroke="#dc2626" stroke-width="2" fill="none"/>
+<rect x="895" y="621" width="87" height="17" rx="3" fill="#ffffff"/>
+<text x="900" y="633" font-size="11.5" fill="#dc2626" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">uploaded by</text>
+<rect x="43" y="264" width="330" height="196" rx="8" fill="#0f172a" opacity="0.08"/>
+<rect x="40" y="260" width="330" height="196" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<path d="M40,292 V268 a8,8 0 0 1 8,-8 H362 a8,8 0 0 1 8,8 V292 Z" fill="#1e293b"/>
+<text x="52" y="281" font-size="14" font-weight="700" fill="#ffffff">users</text>
+<text x="52" y="307" font-size="12.5" fill="#0f172a" font-weight="700">id</text>
+<text x="190" y="307" font-size="12" fill="#64748b">uuid</text>
+<rect x="336" y="296" width="24" height="15" rx="3" fill="#f59e0b"/>
+<text x="348.0" y="307" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">PK</text>
+<rect x="41" y="314" width="328" height="22" fill="#f8fafc"/>
+<text x="52" y="329" font-size="12.5" fill="#0f172a">email</text>
+<text x="190" y="329" font-size="12" fill="#64748b">varchar(254)</text>
+<rect x="336" y="318" width="24" height="15" rx="3" fill="#10b981"/>
+<text x="348.0" y="329" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">UK</text>
+<text x="52" y="351" font-size="12.5" fill="#0f172a">full_name</text>
+<text x="190" y="351" font-size="12" fill="#64748b">varchar(100)</text>
+<rect x="41" y="358" width="328" height="22" fill="#f8fafc"/>
+<text x="52" y="373" font-size="12.5" fill="#0f172a">password_hash</text>
+<text x="190" y="373" font-size="12" fill="#64748b">varchar(255)</text>
+<text x="52" y="395" font-size="12.5" fill="#0f172a">deactivated_at</text>
+<text x="190" y="395" font-size="12" fill="#64748b">timestamptz</text>
+<text x="360" y="395" font-size="10.5" fill="#94a3b8" text-anchor="end">null</text>
+<rect x="41" y="402" width="328" height="22" fill="#f8fafc"/>
+<text x="52" y="417" font-size="12.5" fill="#0f172a">created_at</text>
+<text x="190" y="417" font-size="12" fill="#64748b">timestamptz</text>
+<text x="52" y="439" font-size="12.5" fill="#0f172a">updated_at</text>
+<text x="190" y="439" font-size="12" fill="#64748b">timestamptz</text>
+<rect x="473" y="44" width="330" height="196" rx="8" fill="#0f172a" opacity="0.08"/>
+<rect x="470" y="40" width="330" height="196" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<path d="M470,72 V48 a8,8 0 0 1 8,-8 H792 a8,8 0 0 1 8,8 V72 Z" fill="#1e293b"/>
+<text x="482" y="61" font-size="14" font-weight="700" fill="#ffffff">projects</text>
+<text x="482" y="87" font-size="12.5" fill="#0f172a" font-weight="700">id</text>
+<text x="620" y="87" font-size="12" fill="#64748b">uuid</text>
+<rect x="766" y="76" width="24" height="15" rx="3" fill="#f59e0b"/>
+<text x="778.0" y="87" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">PK</text>
+<rect x="471" y="94" width="328" height="22" fill="#f8fafc"/>
+<text x="482" y="109" font-size="12.5" fill="#0f172a">name</text>
+<text x="620" y="109" font-size="12" fill="#64748b">varchar(200)</text>
+<text x="482" y="131" font-size="12.5" fill="#0f172a">description</text>
+<text x="620" y="131" font-size="12" fill="#64748b">text</text>
+<text x="790" y="131" font-size="10.5" fill="#94a3b8" text-anchor="end">null</text>
+<rect x="471" y="138" width="328" height="22" fill="#f8fafc"/>
+<text x="482" y="153" font-size="12.5" fill="#0f172a">owner_id</text>
+<text x="620" y="153" font-size="12" fill="#64748b">uuid</text>
+<rect x="766" y="142" width="24" height="15" rx="3" fill="#3b82f6"/>
+<text x="778.0" y="153" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">FK</text>
+<text x="482" y="175" font-size="12.5" fill="#0f172a">archived_at</text>
+<text x="620" y="175" font-size="12" fill="#64748b">timestamptz</text>
+<text x="790" y="175" font-size="10.5" fill="#94a3b8" text-anchor="end">null</text>
+<rect x="471" y="182" width="328" height="22" fill="#f8fafc"/>
+<text x="482" y="197" font-size="12.5" fill="#0f172a">created_at</text>
+<text x="620" y="197" font-size="12" fill="#64748b">timestamptz</text>
+<text x="482" y="219" font-size="12.5" fill="#0f172a">updated_at</text>
+<text x="620" y="219" font-size="12" fill="#64748b">timestamptz</text>
+<rect x="473" y="424" width="330" height="130" rx="8" fill="#0f172a" opacity="0.08"/>
+<rect x="470" y="420" width="330" height="130" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<path d="M470,452 V428 a8,8 0 0 1 8,-8 H792 a8,8 0 0 1 8,8 V452 Z" fill="#1e293b"/>
+<text x="482" y="441" font-size="14" font-weight="700" fill="#ffffff">project_members</text>
+<text x="482" y="467" font-size="12.5" fill="#0f172a" font-weight="700">project_id</text>
+<text x="620" y="467" font-size="12" fill="#64748b">uuid</text>
+<rect x="766" y="456" width="24" height="15" rx="3" fill="#3b82f6"/>
+<text x="778.0" y="467" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">FK</text>
+<rect x="738" y="456" width="24" height="15" rx="3" fill="#f59e0b"/>
+<text x="750.0" y="467" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">PK</text>
+<rect x="471" y="474" width="328" height="22" fill="#f8fafc"/>
+<text x="482" y="489" font-size="12.5" fill="#0f172a" font-weight="700">user_id</text>
+<text x="620" y="489" font-size="12" fill="#64748b">uuid</text>
+<rect x="766" y="478" width="24" height="15" rx="3" fill="#3b82f6"/>
+<text x="778.0" y="489" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">FK</text>
+<rect x="738" y="478" width="24" height="15" rx="3" fill="#f59e0b"/>
+<text x="750.0" y="489" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">PK</text>
+<text x="482" y="511" font-size="12.5" fill="#0f172a">role</text>
+<text x="620" y="511" font-size="12" fill="#64748b">project_role</text>
+<rect x="471" y="518" width="328" height="22" fill="#f8fafc"/>
+<text x="482" y="533" font-size="12.5" fill="#0f172a">joined_at</text>
+<text x="620" y="533" font-size="12" fill="#64748b">timestamptz</text>
+<rect x="903" y="204" width="330" height="284" rx="8" fill="#0f172a" opacity="0.08"/>
+<rect x="900" y="200" width="330" height="284" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<path d="M900,232 V208 a8,8 0 0 1 8,-8 H1222 a8,8 0 0 1 8,8 V232 Z" fill="#1e293b"/>
+<text x="912" y="221" font-size="14" font-weight="700" fill="#ffffff">tasks</text>
+<text x="912" y="247" font-size="12.5" fill="#0f172a" font-weight="700">id</text>
+<text x="1050" y="247" font-size="12" fill="#64748b">uuid</text>
+<rect x="1196" y="236" width="24" height="15" rx="3" fill="#f59e0b"/>
+<text x="1208.0" y="247" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">PK</text>
+<rect x="901" y="254" width="328" height="22" fill="#f8fafc"/>
+<text x="912" y="269" font-size="12.5" fill="#0f172a">project_id</text>
+<text x="1050" y="269" font-size="12" fill="#64748b">uuid</text>
+<rect x="1196" y="258" width="24" height="15" rx="3" fill="#3b82f6"/>
+<text x="1208.0" y="269" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">FK</text>
+<text x="912" y="291" font-size="12.5" fill="#0f172a">title</text>
+<text x="1050" y="291" font-size="12" fill="#64748b">varchar(255)</text>
+<rect x="901" y="298" width="328" height="22" fill="#f8fafc"/>
+<text x="912" y="313" font-size="12.5" fill="#0f172a">description</text>
+<text x="1050" y="313" font-size="12" fill="#64748b">text</text>
+<text x="1220" y="313" font-size="10.5" fill="#94a3b8" text-anchor="end">null</text>
+<text x="912" y="335" font-size="12.5" fill="#0f172a">status</text>
+<text x="1050" y="335" font-size="12" fill="#64748b">task_status</text>
+<rect x="901" y="342" width="328" height="22" fill="#f8fafc"/>
+<text x="912" y="357" font-size="12.5" fill="#0f172a">priority</text>
+<text x="1050" y="357" font-size="12" fill="#64748b">task_priority</text>
+<text x="912" y="379" font-size="12.5" fill="#0f172a">reporter_id</text>
+<text x="1050" y="379" font-size="12" fill="#64748b">uuid</text>
+<rect x="1196" y="368" width="24" height="15" rx="3" fill="#3b82f6"/>
+<text x="1208.0" y="379" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">FK</text>
+<rect x="901" y="386" width="328" height="22" fill="#f8fafc"/>
+<text x="912" y="401" font-size="12.5" fill="#0f172a">assignee_id</text>
+<text x="1050" y="401" font-size="12" fill="#64748b">uuid</text>
+<text x="1220" y="401" font-size="10.5" fill="#94a3b8" text-anchor="end">null</text>
+<rect x="1162" y="390" width="24" height="15" rx="3" fill="#3b82f6"/>
+<text x="1174.0" y="401" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">FK</text>
+<text x="912" y="423" font-size="12.5" fill="#0f172a">due_date</text>
+<text x="1050" y="423" font-size="12" fill="#64748b">timestamptz</text>
+<text x="1220" y="423" font-size="10.5" fill="#94a3b8" text-anchor="end">null</text>
+<rect x="901" y="430" width="328" height="22" fill="#f8fafc"/>
+<text x="912" y="445" font-size="12.5" fill="#0f172a">created_at</text>
+<text x="1050" y="445" font-size="12" fill="#64748b">timestamptz</text>
+<text x="912" y="467" font-size="12.5" fill="#0f172a">updated_at</text>
+<text x="1050" y="467" font-size="12" fill="#64748b">timestamptz</text>
+<rect x="1333" y="44" width="330" height="174" rx="8" fill="#0f172a" opacity="0.08"/>
+<rect x="1330" y="40" width="330" height="174" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<path d="M1330,72 V48 a8,8 0 0 1 8,-8 H1652 a8,8 0 0 1 8,8 V72 Z" fill="#1e293b"/>
+<text x="1342" y="61" font-size="14" font-weight="700" fill="#ffffff">comments</text>
+<text x="1342" y="87" font-size="12.5" fill="#0f172a" font-weight="700">id</text>
+<text x="1480" y="87" font-size="12" fill="#64748b">uuid</text>
+<rect x="1626" y="76" width="24" height="15" rx="3" fill="#f59e0b"/>
+<text x="1638.0" y="87" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">PK</text>
+<rect x="1331" y="94" width="328" height="22" fill="#f8fafc"/>
+<text x="1342" y="109" font-size="12.5" fill="#0f172a">task_id</text>
+<text x="1480" y="109" font-size="12" fill="#64748b">uuid</text>
+<rect x="1626" y="98" width="24" height="15" rx="3" fill="#3b82f6"/>
+<text x="1638.0" y="109" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">FK</text>
+<text x="1342" y="131" font-size="12.5" fill="#0f172a">author_id</text>
+<text x="1480" y="131" font-size="12" fill="#64748b">uuid</text>
+<rect x="1626" y="120" width="24" height="15" rx="3" fill="#3b82f6"/>
+<text x="1638.0" y="131" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">FK</text>
+<rect x="1331" y="138" width="328" height="22" fill="#f8fafc"/>
+<text x="1342" y="153" font-size="12.5" fill="#0f172a">body</text>
+<text x="1480" y="153" font-size="12" fill="#64748b">text</text>
+<text x="1342" y="175" font-size="12.5" fill="#0f172a">created_at</text>
+<text x="1480" y="175" font-size="12" fill="#64748b">timestamptz</text>
+<rect x="1331" y="182" width="328" height="22" fill="#f8fafc"/>
+<text x="1342" y="197" font-size="12.5" fill="#0f172a">updated_at</text>
+<text x="1480" y="197" font-size="12" fill="#64748b">timestamptz</text>
+<rect x="1333" y="334" width="330" height="218" rx="8" fill="#0f172a" opacity="0.08"/>
+<rect x="1330" y="330" width="330" height="218" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<path d="M1330,362 V338 a8,8 0 0 1 8,-8 H1652 a8,8 0 0 1 8,8 V362 Z" fill="#1e293b"/>
+<text x="1342" y="351" font-size="14" font-weight="700" fill="#ffffff">attachments</text>
+<text x="1342" y="377" font-size="12.5" fill="#0f172a" font-weight="700">id</text>
+<text x="1480" y="377" font-size="12" fill="#64748b">uuid</text>
+<rect x="1626" y="366" width="24" height="15" rx="3" fill="#f59e0b"/>
+<text x="1638.0" y="377" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">PK</text>
+<rect x="1331" y="384" width="328" height="22" fill="#f8fafc"/>
+<text x="1342" y="399" font-size="12.5" fill="#0f172a">task_id</text>
+<text x="1480" y="399" font-size="12" fill="#64748b">uuid</text>
+<rect x="1626" y="388" width="24" height="15" rx="3" fill="#3b82f6"/>
+<text x="1638.0" y="399" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">FK</text>
+<text x="1342" y="421" font-size="12.5" fill="#0f172a">uploaded_by_id</text>
+<text x="1480" y="421" font-size="12" fill="#64748b">uuid</text>
+<rect x="1626" y="410" width="24" height="15" rx="3" fill="#3b82f6"/>
+<text x="1638.0" y="421" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">FK</text>
+<rect x="1331" y="428" width="328" height="22" fill="#f8fafc"/>
+<text x="1342" y="443" font-size="12.5" fill="#0f172a">file_name</text>
+<text x="1480" y="443" font-size="12" fill="#64748b">varchar(255)</text>
+<text x="1342" y="465" font-size="12.5" fill="#0f172a">content_type</text>
+<text x="1480" y="465" font-size="12" fill="#64748b">varchar(255)</text>
+<rect x="1331" y="472" width="328" height="22" fill="#f8fafc"/>
+<text x="1342" y="487" font-size="12.5" fill="#0f172a">size_bytes</text>
+<text x="1480" y="487" font-size="12" fill="#64748b">bigint</text>
+<text x="1342" y="509" font-size="12.5" fill="#0f172a">storage_key</text>
+<text x="1480" y="509" font-size="12" fill="#64748b">varchar(1024)</text>
+<rect x="1626" y="498" width="24" height="15" rx="3" fill="#10b981"/>
+<text x="1638.0" y="509" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">UK</text>
+<rect x="1331" y="516" width="328" height="22" fill="#f8fafc"/>
+<text x="1342" y="531" font-size="12.5" fill="#0f172a">created_at</text>
+<text x="1480" y="531" font-size="12" fill="#64748b">timestamptz</text>
+</g>
+<text x="40" y="766" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">ON DELETE:</text>
+<line x1="130" y1="762" x2="164" y2="762" stroke="#2563eb" stroke-width="2"/>
+<text x="172" y="766" font-size="12" fill="#334155" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif"><tspan font-weight="700" fill="#2563eb">CASCADE</tspan> — deleted with parent</text>
+<line x1="385" y1="762" x2="419" y2="762" stroke="#dc2626" stroke-width="2"/>
+<text x="427" y="766" font-size="12" fill="#334155" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif"><tspan font-weight="700" fill="#dc2626">RESTRICT</tspan> — blocks delete (history)</text>
+<line x1="640" y1="762" x2="674" y2="762" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="682" y="766" font-size="12" fill="#334155" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif"><tspan font-weight="700" fill="#64748b">SET NULL</tspan> — unassigned</text>
+<rect x="905" y="754" width="24" height="15" rx="3" fill="#f59e0b"/><text x="917" y="765" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">PK</text>
+<text x="935" y="766" font-size="12" fill="#334155" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">primary key</text>
+<rect x="1025" y="754" width="24" height="15" rx="3" fill="#3b82f6"/><text x="1037" y="765" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">FK</text>
+<text x="1055" y="766" font-size="12" fill="#334155" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">foreign key</text>
+<rect x="1145" y="754" width="24" height="15" rx="3" fill="#10b981"/><text x="1157" y="765" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">UK</text>
+<text x="1175" y="766" font-size="12" fill="#334155" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">unique</text>
+<text x="1265" y="766" font-size="12" fill="#334155" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">● one   ⟩ many</text>
+</svg>

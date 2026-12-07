@@ -1,0 +1,75 @@
+---
+title: Engineering Task Tracker — database schema
+---
+erDiagram
+    users {
+        uuid id PK
+        varchar(254) email UK "lower-case, unique"
+        varchar(100) full_name
+        varchar(255) password_hash "scrypt hash"
+        timestamptz deactivated_at "nullable"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    projects {
+        uuid id PK
+        varchar(200) name
+        text description "nullable"
+        uuid owner_id FK "owner, also a member"
+        timestamptz archived_at "nullable"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    project_members {
+        uuid project_id PK, FK
+        uuid user_id PK, FK
+        project_role role "manager | member | viewer"
+        timestamptz joined_at
+    }
+
+    tasks {
+        uuid id PK
+        uuid project_id FK
+        varchar(255) title
+        text description "nullable"
+        task_status status "todo | in_progress | in_review | done | cancelled"
+        task_priority priority "low | medium | high | critical"
+        uuid reporter_id FK
+        uuid assignee_id FK "nullable, must be a member"
+        timestamptz due_date "nullable"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    comments {
+        uuid id PK
+        uuid task_id FK
+        uuid author_id FK
+        text body "1..10000 chars"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    attachments {
+        uuid id PK
+        uuid task_id FK
+        uuid uploaded_by_id FK
+        varchar(255) file_name
+        varchar(255) content_type "type/subtype"
+        bigint size_bytes "0..2^53-1"
+        varchar(1024) storage_key UK
+        timestamptz created_at "immutable row"
+    }
+
+    users ||--o{ projects : "owns (RESTRICT)"
+    users ||--o{ project_members : "is member (CASCADE)"
+    projects ||--|{ project_members : "has members (CASCADE)"
+    projects ||--o{ tasks : "contains (CASCADE)"
+    users ||--o{ tasks : "reports (RESTRICT)"
+    project_members |o--o{ tasks : "assigned to (SET NULL)"
+    tasks ||--o{ comments : "has (CASCADE)"
+    users ||--o{ comments : "writes (RESTRICT)"
+    tasks ||--o{ attachments : "has (CASCADE)"
+    users ||--o{ attachments : "uploads (RESTRICT)"
