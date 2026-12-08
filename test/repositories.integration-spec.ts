@@ -57,6 +57,13 @@ beforeAll(async () => {
 
 afterAll(() => dataSource?.destroy());
 
+describe('migrations', () => {
+  it('match the entity schemas', async () => {
+    const pending = await dataSource.driver.createSchemaBuilder().log();
+    expect(pending.upQueries.map((query) => query.query)).toEqual([]);
+  });
+});
+
 describe('users', () => {
   it('stores email in lower case and finds it case-insensitively', async () => {
     const user = await newUser();

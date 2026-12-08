@@ -4,7 +4,7 @@ Date: 7 December 2026. Environment: macOS, Node.js 26.14, PostgreSQL 17.5.
 
 | Check | Result |
 | --- | --- |
-| Repository integration tests | 12 / 12 passed |
+| Repository integration tests | 13 / 13 passed |
 | Lint (oxlint, type-aware) | 0 errors, 0 warnings |
 | Type check (`tsc --noEmit`) | 0 errors |
 | Migration up → down → up | succeeded; regenerating reports “No changes” (no schema drift) |
@@ -15,11 +15,12 @@ Date: 7 December 2026. Environment: macOS, Node.js 26.14, PostgreSQL 17.5.
 ## Integration tests
 
 `npm run test:integration` runs the repositories against a real PostgreSQL:
-the test creates a clean `task_tracker_test` database, applies the migrations
+the test wipes the existing `task_tracker_test` database, applies the migrations
 and uses the same TypeORM repositories as the app.
 
 | Test | What it checks |
 | --- | --- |
+| migrations › match the entity schemas | after the migrations TypeORM finds nothing to change (no schema drift) |
 | users › stores email in lower case… | email is stored lower-cased, lookup ignores case |
 | users › rejects a duplicate email | a duplicate email → `ConflictError EMAIL_TAKEN` |
 | users › loads many users in one call | `findByIds`: one query, duplicates and unknown ids are skipped |

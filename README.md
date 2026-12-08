@@ -155,9 +155,9 @@ npm run lint
 npm run build
 ```
 
-The integration tests create a clean `task_tracker_test` database, apply the
-migrations and check constraints, error translation, task filters and
-cascades.
+The integration tests wipe the `task_tracker_test` database (create it first),
+apply the migrations, check that they match the entity schemas, and check
+constraints, error translation, task filters and cascades.
 
 Full test results and checks: [`docs/testing.md`](docs/testing.md).
 CI (GitHub Actions) runs lint, type check, build, the integration tests and
