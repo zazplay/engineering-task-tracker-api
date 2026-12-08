@@ -112,7 +112,7 @@ export class TypeOrmProjectsRepository implements IProjectsRepository {
   async archive(id: string): Promise<boolean> {
     const result = await this.projects.update(
       { id, archivedAt: IsNull() },
-      { archivedAt: new Date() },
+      { archivedAt: () => 'now()' },
     );
     return Boolean(result.affected);
   }

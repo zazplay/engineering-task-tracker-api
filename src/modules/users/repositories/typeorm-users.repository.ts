@@ -52,7 +52,7 @@ export class TypeOrmUsersRepository implements IUsersRepository {
   async deactivate(id: string): Promise<boolean> {
     const result = await this.users.update(
       { id, deactivatedAt: IsNull() },
-      { deactivatedAt: new Date() },
+      { deactivatedAt: () => 'now()' },
     );
     return Boolean(result.affected);
   }
