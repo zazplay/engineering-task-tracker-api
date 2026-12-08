@@ -17,6 +17,6 @@ COPY --chown=node:node package.json docker-entrypoint.sh ./
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=5s --timeout=3s --retries=10 \
-  CMD wget -qO- http://localhost:3000/health || exit 1
+  CMD wget -qO- http://127.0.0.1:3000/health || exit 1
 ENTRYPOINT ["./docker-entrypoint.sh"]
 CMD ["node", "dist/main.js"]
