@@ -1,4 +1,4 @@
-import type { PageDto } from '../../../common/http/page.dto.js';
+import type { Page } from '../../../common/pagination/page.js';
 import type {
   CreateProjectDto,
   ProjectDto,
@@ -12,7 +12,7 @@ export const PROJECTS_SERVICE = Symbol('PROJECTS_SERVICE');
 // `userId` is the acting user: every method checks their access.
 export interface IProjectsService {
   /** Projects the user is a member of. */
-  list(userId: string, query: ProjectsQueryDto): Promise<PageDto<ProjectDto>>;
+  list(userId: string, query: ProjectsQueryDto): Promise<Page<ProjectDto>>;
   /** The creator becomes the owner. */
   create(userId: string, dto: CreateProjectDto): Promise<ProjectDto>;
   get(userId: string, projectId: string): Promise<ProjectDto>;

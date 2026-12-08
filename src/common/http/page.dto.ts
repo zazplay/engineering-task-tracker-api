@@ -1,8 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsInt, Max, Min } from 'class-validator';
+import type { Page, PageRequest } from '../pagination/page.js';
 
-export class PaginationQueryDto {
+export class PaginationQueryDto implements PageRequest {
   @ApiPropertyOptional({
     type: 'integer',
     minimum: 1,
@@ -14,7 +15,7 @@ export class PaginationQueryDto {
   @IsInt()
   @Min(1)
   @Max(10_000)
-  page?: number = 1;
+  page: number = 1;
 
   @ApiPropertyOptional({
     type: 'integer',
@@ -27,10 +28,10 @@ export class PaginationQueryDto {
   @IsInt()
   @Min(1)
   @Max(100)
-  pageSize?: number = 20;
+  pageSize: number = 20;
 }
 
-export class PageDto<T> {
+export class PageDto<T> implements Page<T> {
   // The item schema is set per endpoint by @ApiPageResponse.
   @ApiProperty({ type: 'array', items: { type: 'object' } })
   items: T[];

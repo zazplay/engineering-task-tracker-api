@@ -1,7 +1,4 @@
-import type {
-  PageDto,
-  PaginationQueryDto,
-} from '../../../common/http/page.dto.js';
+import type { Page, PageRequest } from '../../../common/pagination/page.js';
 import type {
   AddProjectMemberDto,
   ProjectMemberDto,
@@ -14,8 +11,8 @@ export interface IProjectMembersService {
   list(
     userId: string,
     projectId: string,
-    query: PaginationQueryDto,
-  ): Promise<PageDto<ProjectMemberDto>>;
+    query: PageRequest,
+  ): Promise<Page<ProjectMemberDto>>;
   /** Managers only. */
   add(
     userId: string,

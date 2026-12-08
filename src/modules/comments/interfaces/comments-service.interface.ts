@@ -1,7 +1,4 @@
-import type {
-  PageDto,
-  PaginationQueryDto,
-} from '../../../common/http/page.dto.js';
+import type { Page, PageRequest } from '../../../common/pagination/page.js';
 import type {
   CommentDto,
   CreateCommentDto,
@@ -15,8 +12,8 @@ export interface ICommentsService {
   list(
     userId: string,
     taskId: string,
-    query: PaginationQueryDto,
-  ): Promise<PageDto<CommentDto>>;
+    query: PageRequest,
+  ): Promise<Page<CommentDto>>;
   /** Any project member except viewers. */
   create(
     userId: string,

@@ -1,4 +1,4 @@
-import type { PageDto } from '../../../common/http/page.dto.js';
+import type { Page } from '../../../common/pagination/page.js';
 import type {
   CreateTaskDto,
   MyTasksQueryDto,
@@ -14,12 +14,12 @@ export interface ITasksService {
     userId: string,
     projectId: string,
     query: TasksQueryDto,
-  ): Promise<PageDto<TaskDto>>;
+  ): Promise<Page<TaskDto>>;
   /** Tasks assigned to the user across all projects. */
   listAssignedToMe(
     userId: string,
     query: MyTasksQueryDto,
-  ): Promise<PageDto<TaskDto>>;
+  ): Promise<Page<TaskDto>>;
   /**
    * Members and managers; the user becomes the reporter. The assignee must
    * be a manager or member (ASSIGNEE_IS_VIEWER otherwise).
