@@ -6,5 +6,55 @@
   },
   "env": {
     "node": true
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/modules/*/entities/**", "src/modules/*/enums/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@nestjs/*", "typeorm", "class-validator", "class-transformer", "**/dto/*", "**/repositories/*", "**/services/*", "**/common/http/*", "**/common/database/*"],
+                "message": "Entities and enums are the domain: no framework, ORM, HTTP or outer-layer imports."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/modules/*/interfaces/**", "src/modules/*/services/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["typeorm", "@nestjs/typeorm", "**/repositories/*", "**/common/database/*", "**/common/http/page.dto*", "**/*.controller*"],
+                "message": "Application contracts and services depend on repository interfaces, not on TypeORM, concrete repositories or HTTP DTOs."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/modules/*/*.controller.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["typeorm", "@nestjs/typeorm", "**/repositories/*", "**/common/database/*"],
+                "message": "Controllers talk to services through their interfaces, never to repositories or the ORM."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

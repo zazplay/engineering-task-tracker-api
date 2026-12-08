@@ -40,6 +40,10 @@ jobs:
       - run: npm run lint
       - run: npx tsc -p tsconfig.json --noEmit
       - run: npm run build
+      - name: OpenAPI document is up to date
+        run: |
+          node dist/openapi.js
+          git diff --exit-code docs/openapi.json
       - run: npm run test:integration
 
   docker:

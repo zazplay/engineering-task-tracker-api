@@ -66,6 +66,11 @@ description, request and response models with examples, and every success and
 error status. The top of the page explains how to connect: getting a token,
 data formats, paging and the error format.
 
+The same document is committed as [`docs/openapi.json`](docs/openapi.json), so
+the contract can be read or used to generate a client without running the API.
+`npm run openapi:export` regenerates it (no database needed), and CI fails if
+it falls behind the code.
+
 - **Authentication** is JWT Bearer (`POST /api/auth/login`). As the assignment
   allows, it is part of the contract only: a guard requires an
   `Authorization: Bearer …` header but doesn't verify the token.
@@ -99,7 +104,11 @@ src/
 ```
 
 Dependencies point inwards: controllers and repositories depend on Application
-interfaces, which depend on the Domain; domain classes import nothing.
+interfaces, which depend on the Domain; domain classes import nothing. The lint
+step enforces this with import rules in [`.oxlintrc.json`](.oxlintrc.json):
+entities and enums import no framework code, services and their interfaces
+never import TypeORM, repositories or HTTP DTOs, and controllers never reach
+repositories.
 
 ### Key decisions
 
@@ -160,14 +169,16 @@ apply the migrations, check that they match the entity schemas, and check
 constraints, error translation, task filters and cascades.
 
 Full test results and checks: [`docs/testing.md`](docs/testing.md).
-CI (GitHub Actions) runs lint, type check, build, the integration tests and
-`docker compose up` with API checks on every push.
+CI (GitHub Actions) runs lint (including the layer rules), type check, build,
+an OpenAPI drift check, the integration tests and `docker compose up` with API
+checks on pushes to `main` and on pull requests.
 
 | Script | What it does |
 | --- | --- |
 | `npm run migration:generate -- src/database/migrations/<Name>` | generate a migration from schema changes |
 | `npm run migration:run` / `migration:revert` | apply / revert migrations |
 | `npm run seed` | load the seed data (refuses to run with `NODE_ENV=production`) |
+| `npm run openapi:export` | write the OpenAPI document to `docs/openapi.json` |
 
 ## Environment variables
 
