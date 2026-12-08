@@ -1,13 +1,6 @@
 node_modules/
 dist/
-coverage/
 .env
 *.log
 .DS_Store
 *.tsbuildinfo
-
-# AI agent notes (local only)
-agent-docs/
-
-# Task description (not part of the repository)
-*.pdf
