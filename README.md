@@ -173,13 +173,16 @@ CI (GitHub Actions) runs lint, type check, build, the integration tests and
 
 | Variable | Default | Notes |
 | --- | --- | --- |
+| `NODE_ENV` | `development` | `development`, `test` or `production` |
 | `PORT` | `3000` | |
 | `DATABASE_HOST`, `DATABASE_PORT` | `localhost`, `5432` | |
 | `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_NAME` | — | required (except the password) |
 | `DATABASE_SSL` | `false` | TLS with certificate verification |
 | `DATABASE_SSL_ALLOW_SELF_SIGNED` | `false` | accept a self-signed certificate |
+| `DATABASE_LOGGING` | `false` | log SQL queries |
 | `CORS_ORIGINS` | empty | comma-separated origins; empty disables CORS |
 | `SWAGGER_ENABLED` | `true`, except in production | |
+| `SEED` | — | Docker image only: `true` loads the seed data on start |
 
 ## Limitations and assumptions
 
