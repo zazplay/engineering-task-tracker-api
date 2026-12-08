@@ -2,191 +2,192 @@
 
 [![CI](https://github.com/zazplay/engineering-task-tracker-api/actions/workflows/ci.yml/badge.svg)](https://github.com/zazplay/engineering-task-tracker-api/actions/workflows/ci.yml)
 
-Бекенд трекера задач для інженерних проєктів: користувачі працюють у проєктах,
-у проєкті є задачі зі статусом, виконавцем і дедлайном, до задач додаються
-файли (лише метадані) і коментарі.
+Backend of a task tracker for engineering projects: users work in projects,
+projects have tasks with a status, an assignee and a deadline, and tasks have
+file attachments (metadata only) and comments.
 
-Згідно із завданням інфраструктурний шар реалізовано повністю, а Application і
-API — як контракти: інтерфейси сервісів, DTO і задокументовані ендпоінти, які
-після валідації запиту відповідають `501 Not Implemented`.
+As the assignment asks, the infrastructure layer is fully implemented, while
+the Application and API layers are contracts: service interfaces, DTOs and
+documented endpoints that validate the request and then answer
+`501 Not Implemented`.
 
-**Стек:** Node.js 26, TypeScript 6, NestJS 12, PostgreSQL 17, TypeORM 1.1,
-Swagger / OpenAPI 3. Стек погоджено замість C# / .NET; відповідники: EF Core →
-TypeORM, appsettings → змінні середовища, ASP.NET DI → Nest DI.
+**Stack:** Node.js 26, TypeScript 6, NestJS 12, PostgreSQL 17, TypeORM 1.1,
+Swagger / OpenAPI 3. The stack was agreed instead of C# / .NET; equivalents:
+EF Core → TypeORM, appsettings → environment variables, ASP.NET DI → Nest DI.
 
-## Запуск через Docker
+## Run with Docker
 
 ```bash
 docker compose up --build
 ```
 
-Під час старту контейнер застосовує міграції й завантажує тестові дані
-(повторний запуск нічого не дублює).
+On start the container applies the migrations and loads the seed data
+(restarting it doesn't duplicate anything).
 
-| Що | Адреса |
+| What | Where |
 | --- | --- |
 | Swagger UI | <http://localhost:3000/docs> |
 | OpenAPI | <http://localhost:3000/docs/json> · `/docs/yaml` |
 | API | <http://localhost:3000/api> |
 | Health / readiness | <http://localhost:3000/health> · <http://localhost:3000/ready> |
-| PostgreSQL | `localhost:5433`, користувач і пароль `tracker`, база `task_tracker` |
+| PostgreSQL | `localhost:5433`, user and password `tracker`, database `task_tracker` |
 
-## Запуск без Docker
+## Run without Docker
 
-Потрібні Node.js 26+ і PostgreSQL 15+ (схема використовує
+Requires Node.js 26+ and PostgreSQL 15+ (the schema uses
 `ON DELETE SET NULL (column)`).
 
 ```bash
-cp .env.example .env        # вказати свої DATABASE_*
+cp .env.example .env        # set your DATABASE_*
 npm install
 npm run migration:run
 npm run seed
 npm run start:dev
 ```
 
-## Тестові дані
+## Seed data
 
-Пароль у всіх користувачів: `Password123!`
+All users share the password `Password123!`
 
-| Користувач | Email | Роль у проєктах |
+| User | Email | Projects |
 | --- | --- | --- |
-| Olena Kovalenko | olena.kovalenko@example.com | власниця «Dnipro pedestrian bridge» і архівного «Warehouse roof reinforcement» |
-| Andrii Melnyk | andrii.melnyk@example.com | власник «Metro tunnel ventilation», учасник мосту |
-| Iryna Shevchenko | iryna.shevchenko@example.com | учасниця обох активних проєктів, має прострочені задачі |
-| Taras Bondar | taras.bondar@example.com | viewer мосту (лише читання) |
+| Olena Kovalenko | olena.kovalenko@example.com | owner of “Dnipro pedestrian bridge” and of the archived “Warehouse roof reinforcement” |
+| Andrii Melnyk | andrii.melnyk@example.com | owner of “Metro tunnel ventilation”, member of the bridge |
+| Iryna Shevchenko | iryna.shevchenko@example.com | member of both active projects, has overdue tasks |
+| Taras Bondar | taras.bondar@example.com | viewer of the bridge (read-only) |
 
-Ідентифікатори фіксовані (`11111111-…` користувачі, `22222222-…` проєкти,
-`33333333-…` задачі) і використовуються як приклади у Swagger.
+Ids are fixed (`11111111-…` users, `22222222-…` projects, `33333333-…` tasks)
+and are used as examples in Swagger.
 
-## Документація API
+## API documentation
 
-Swagger UI описує 28 ендпоінтів API (плюс health-перевірки): короткий опис,
-моделі запиту й відповіді з прикладами, усі коди успіху й помилок. На початку
-сторінки — як підключитися: отримання токена, формати даних, пагінація, формат
-помилок.
+Swagger UI documents 28 API endpoints (plus health checks): a short
+description, request and response models with examples, and every success and
+error status. The top of the page explains how to connect: getting a token,
+data formats, paging and the error format.
 
-- **Автентифікація** — JWT Bearer (`POST /api/auth/login`). Згідно із
-  завданням вона позначена в контракті: guard перевіряє наявність заголовка
-  `Authorization: Bearer …`, підпис токена не перевіряється.
-- **Помилки** завжди мають вигляд `{ statusCode, code, message, details? }`;
-  клієнт орієнтується на стабільний `code` (`PROJECT_NOT_FOUND`,
-  `ASSIGNEE_NOT_MEMBER`, …).
-- **Списки** повертають `{ items, total, page, pageSize }`.
+- **Authentication** is JWT Bearer (`POST /api/auth/login`). As the assignment
+  allows, it is part of the contract only: a guard requires an
+  `Authorization: Bearer …` header but doesn't verify the token.
+- **Errors** always look like `{ statusCode, code, message, details? }`; clients
+  branch on the stable `code` (`PROJECT_NOT_FOUND`, `ASSIGNEE_NOT_MEMBER`, …).
+- **Lists** return `{ items, total, page, pageSize }`.
 
-| Огляд і підключення | Ендпоінти, згруповані за ресурсами |
+| Overview and connecting | Endpoints grouped by resource |
 | --- | --- |
-| ![Swagger: огляд](docs/screenshots/swagger-overview.jpg) | ![Swagger: ендпоінти](docs/screenshots/swagger-endpoints.jpg) |
-| **Фільтри списку задач** | **Коди помилок із прикладами** |
-| ![Swagger: фільтри задач](docs/screenshots/swagger-task-filters.jpg) | ![Swagger: помилки](docs/screenshots/swagger-errors.jpg) |
+| ![Swagger: overview](docs/screenshots/swagger-overview.jpg) | ![Swagger: endpoints](docs/screenshots/swagger-endpoints.jpg) |
+| **Task list filters** | **Error codes with examples** |
+| ![Swagger: task filters](docs/screenshots/swagger-task-filters.jpg) | ![Swagger: errors](docs/screenshots/swagger-errors.jpg) |
 
-## Архітектура
+## Architecture
 
-Код розбито на модулі за фічами, а всередині модуля папки відповідають шарам
-Clean Architecture:
+The code is split into feature modules; inside a module, folders map to Clean
+Architecture layers:
 
 ```text
 src/
 ├── modules/<feature>/          users, auth, projects, tasks, comments, attachments
-│   ├── entities/, enums/       Domain: прості класи без Nest і TypeORM
-│   ├── interfaces/             Application: інтерфейси сервісів і репозиторіїв + DI-токени
-│   ├── dto/                    Application: DTO запитів і відповідей
-│   ├── services/               реалізації сервісів (зараз заглушки, 501)
-│   ├── repositories/           Infrastructure: мапінг на таблиці й репозиторії TypeORM
-│   ├── <feature>.controller.ts API: лише HTTP, викликає інтерфейс сервісу
-│   └── <feature>.module.ts     DI: прив'язує інтерфейси до реалізацій
-├── common/                     конфіг, підключення до БД, формат помилок, Swagger, health
-└── database/                   список схем, міграції, seed (composition root для CLI)
+│   ├── entities/, enums/       Domain: plain classes, no Nest or TypeORM
+│   ├── interfaces/             Application: service and repository interfaces + DI tokens
+│   ├── dto/                    Application: request and response DTOs
+│   ├── services/               service implementations (currently stubs, 501)
+│   ├── repositories/           Infrastructure: table mapping and TypeORM repositories
+│   ├── <feature>.controller.ts API: HTTP only, calls the service interface
+│   └── <feature>.module.ts     DI: binds interfaces to implementations
+├── common/                     config, database connection, error format, Swagger, health
+└── database/                   schema list, migrations, seed (composition root for the CLI)
 ```
 
-Залежності спрямовані всередину: контролери й репозиторії залежать від
-інтерфейсів Application, ті — від Domain; доменні класи нічого не імпортують.
+Dependencies point inwards: controllers and repositories depend on Application
+interfaces, which depend on the Domain; domain classes import nothing.
 
-### Ключові рішення
+### Key decisions
 
-- **Домен без ORM-декораторів.** Таблиці описано через `EntitySchema` у
-  `repositories/`, тож доменні класи не знають про TypeORM, а окремі
-  ORM-сутності й мапери не потрібні.
-- **Репозиторії за інтерфейсами.** Контролер отримує `ITasksService` за
-  токеном, сервіс — `ITasksRepository`; реалізація підставляється в модулі
-  (`{ provide: TASKS_REPOSITORY, useClass: TypeOrmTasksRepository }`).
-  Замінити заглушку сервісу на реалізацію — це один рядок у модулі.
-- **Помилки бази → доменні помилки.** Репозиторії перекладають порушення
-  обмежень (наприклад, `fk_tasks_assignee_membership`) у `BusinessRuleError` /
-  `ConflictError` / `NotFoundError`; глобальний фільтр перетворює їх на
-  422 / 409 / 404. Репозиторії не знають про HTTP.
-- **DTO містять метадані валідації та Swagger** (class-validator,
-  `@nestjs/swagger`). Це свідомий компроміс: окремі DTO для Application і API
-  дублювали б кожну модель без практичної користі на такому обсязі.
-- **Конфігурація** перевіряється схемою (zod) під час старту: з неправильними
-  змінними середовища застосунок не запуститься.
+- **A domain without ORM decorators.** Tables are described with
+  `EntitySchema` in `repositories/`, so domain classes don't know about
+  TypeORM, and no separate ORM entities or mappers are needed.
+- **Repositories behind interfaces.** A controller gets `ITasksService` by a
+  token, the service gets `ITasksRepository`; the module binds the
+  implementation (`{ provide: TASKS_REPOSITORY, useClass: TypeOrmTasksRepository }`).
+  Replacing a service stub with a real implementation is one line in the module.
+- **Database errors become domain errors.** Repositories translate constraint
+  violations (e.g. `fk_tasks_assignee_membership`) into `BusinessRuleError` /
+  `ConflictError` / `NotFoundError`; a global filter maps them to
+  422 / 409 / 404. Repositories know nothing about HTTP.
+- **DTOs carry validation and Swagger metadata** (class-validator,
+  `@nestjs/swagger`). A deliberate trade-off: separate Application and API DTOs
+  would duplicate every model with no practical benefit at this size.
+- **Configuration** is validated by a schema (zod) at startup: the app doesn't
+  start with invalid environment variables.
 
-## База даних
+## Database
 
-![Схема бази даних](docs/database.png)
+![Database schema](docs/database.png)
 
-Векторна версія — [`docs/database.svg`](docs/database.svg), вихідний код
-діаграми — [`docs/database.mmd`](docs/database.mmd).
+Vector version: [`docs/database.svg`](docs/database.svg); diagram source:
+[`docs/database.mmd`](docs/database.mmd).
 
-Цілісність гарантує сама база, а не лише код:
+The database itself enforces integrity, not just the code:
 
-- власник проєкту завжди є його учасником (відкладений складений FK
+- the project owner is always a project member (deferred composite FK
   `projects(id, owner_id) → project_members`);
-- виконавцем задачі може бути лише учасник проєкту (складений FK
-  `tasks(project_id, assignee_id) → project_members`); якщо учасника видалити
-  з проєкту, виконавець скидається, а задача лишається;
-- email унікальний без урахування регістру (`UNIQUE` + `CHECK email = lower(email)`);
-- `CHECK` на непорожні назви й тексти, формат MIME-типу, розмір файлу;
-- `ON DELETE`: склад видаляється каскадно (проєкт → задачі → коментарі й
-  файли), авторство захищене `RESTRICT` — користувачів деактивують
-  (`deactivated_at`), а не видаляють;
-- індекс на кожному зовнішньому ключі й під основні запити: дошка проєкту за
-  статусом, «мої задачі», прострочені задачі (частковий індекс), стрічка
-  коментарів.
+- only a project member can be a task assignee (composite FK
+  `tasks(project_id, assignee_id) → project_members`); removing a member
+  unassigns their tasks and keeps the tasks;
+- email is unique regardless of case (`UNIQUE` + `CHECK email = lower(email)`);
+- `CHECK` constraints for non-blank names and texts, the MIME type format and
+  the file size;
+- `ON DELETE`: composition cascades (project → tasks → comments and files),
+  authorship is protected with `RESTRICT`, so users are deactivated
+  (`deactivated_at`) rather than deleted;
+- an index on every foreign key and for the main queries: the project board by
+  status, “my tasks”, overdue tasks (partial index), the comment feed.
 
-Міграцію згенеровано з `EntitySchema`; в ній одне ручне виправлення
-(`ON DELETE SET NULL ("assignee_id")`, синтаксис PostgreSQL 15+, який TypeORM
-не генерує), позначене коментарем.
+The migration is generated from the `EntitySchema` mappings, with one hand
+edit marked by a comment: `ON DELETE SET NULL ("assignee_id")`, PostgreSQL 15+
+syntax that TypeORM doesn't generate.
 
-## Тести та перевірки
+## Tests and checks
 
 ```bash
-npm run test:integration   # репозиторії на реальному PostgreSQL (база task_tracker_test)
+npm run test:integration   # repositories on a real PostgreSQL (database task_tracker_test)
 npm run lint
 npm run build
 ```
 
-Інтеграційні тести створюють чисту базу `task_tracker_test`, застосовують
-міграції й перевіряють обмеження, переклад помилок, фільтри задач і каскади.
+The integration tests create a clean `task_tracker_test` database, apply the
+migrations and check constraints, error translation, task filters and
+cascades.
 
-Повні результати тестів і перевірок — у [`docs/testing.md`](docs/testing.md).
-CI (GitHub Actions) на кожен push запускає лінтер, перевірку типів, збірку,
-інтеграційні тести й `docker compose up` з перевіркою API.
+Full test results and checks: [`docs/testing.md`](docs/testing.md).
+CI (GitHub Actions) runs lint, type check, build, the integration tests and
+`docker compose up` with API checks on every push.
 
-| Скрипт | Що робить |
+| Script | What it does |
 | --- | --- |
-| `npm run migration:generate -- src/database/migrations/<Name>` | згенерувати міграцію за змінами схеми |
-| `npm run migration:run` / `migration:revert` | застосувати / відкотити міграції |
-| `npm run seed` | завантажити тестові дані (не запускається з `NODE_ENV=production`) |
+| `npm run migration:generate -- src/database/migrations/<Name>` | generate a migration from schema changes |
+| `npm run migration:run` / `migration:revert` | apply / revert migrations |
+| `npm run seed` | load the seed data (refuses to run with `NODE_ENV=production`) |
 
-## Змінні середовища
+## Environment variables
 
-| Змінна | За замовчуванням | Примітка |
+| Variable | Default | Notes |
 | --- | --- | --- |
 | `PORT` | `3000` | |
 | `DATABASE_HOST`, `DATABASE_PORT` | `localhost`, `5432` | |
-| `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_NAME` | — | обов'язкові (крім пароля) |
-| `DATABASE_SSL` | `false` | TLS із перевіркою сертифіката |
-| `DATABASE_SSL_ALLOW_SELF_SIGNED` | `false` | дозволити самопідписаний сертифікат |
-| `CORS_ORIGINS` | порожньо | origins через кому; порожньо — CORS вимкнено |
-| `SWAGGER_ENABLED` | `true`, крім production | |
+| `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_NAME` | — | required (except the password) |
+| `DATABASE_SSL` | `false` | TLS with certificate verification |
+| `DATABASE_SSL_ALLOW_SELF_SIGNED` | `false` | accept a self-signed certificate |
+| `CORS_ORIGINS` | empty | comma-separated origins; empty disables CORS |
+| `SWAGGER_ENABLED` | `true`, except in production | |
 
-## Обмеження та припущення
+## Limitations and assumptions
 
-- Бізнес-логіка не реалізована (за завданням): сервіси — заглушки, ендпоінти
-  після валідації відповідають `501`. Правила доступу (хто що може) описані в
-  контракті й Swagger.
-- Фізичне зберігання файлів змокане (`IFileStorage`), зберігаються лише
-  метадані. У продакшені файли мають віддаватися через підписані посилання з
-  обмеженим терміном дії та `Content-Disposition: attachment`.
-- Вхід обмежено 5 спробами на хвилину для пари IP + email (429).
-- Валідація запиту (`400`) виконується раніше за перевірку прав (`403`).
+- Business logic is not implemented (as the assignment allows): services are
+  stubs and endpoints answer `501` after validation. Access rules (who may do
+  what) are described in the contract and in Swagger.
+- Physical file storage is mocked (`IFileStorage`); only metadata is stored. In
+  production, files should be served through signed, short-lived links with
+  `Content-Disposition: attachment`.
+- Sign-in is limited to 5 attempts per minute per IP and email pair (429).
+- Request validation (`400`) runs before permission checks (`403`).

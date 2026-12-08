@@ -2,7 +2,7 @@
   "name": "engineering-task-tracker-api",
   "version": "0.0.1",
   "description": "REST API of a task tracker for engineering projects: NestJS, TypeScript, PostgreSQL, TypeORM, Swagger",
-  "author": "Віктор Жук",
+  "author": "Viktor Zhuk",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",

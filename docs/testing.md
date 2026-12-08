@@ -1,113 +1,114 @@
-# Результати тестування
+# Test results
 
-Дата: 7 грудня 2026. Середовище: macOS, Node.js 26.14, PostgreSQL 17.5.
+Date: 7 December 2026. Environment: macOS, Node.js 26.14, PostgreSQL 17.5.
 
-| Перевірка | Результат |
+| Check | Result |
 | --- | --- |
-| Інтеграційні тести репозиторіїв | 12 / 12 пройдено |
-| Лінтер (oxlint, type-aware) | 0 помилок, 0 попереджень |
-| Перевірка типів (`tsc --noEmit`) | 0 помилок |
-| Міграція: up → down → up | успішно, повторна генерація — «No changes» (немає дрейфу схеми) |
-| Обмеження БД (ручні SQL-перевірки) | 15 / 15 некоректних операцій відхилено потрібним обмеженням |
-| Кроки Docker-образу (без Docker) | збірка, міграції, seed, старт, health — успішно |
-| CI (GitHub Actions) | ✅ обидва job-и: перевірки й `docker compose up` |
+| Repository integration tests | 12 / 12 passed |
+| Lint (oxlint, type-aware) | 0 errors, 0 warnings |
+| Type check (`tsc --noEmit`) | 0 errors |
+| Migration up → down → up | succeeded; regenerating reports “No changes” (no schema drift) |
+| Database constraints (manual SQL checks) | 15 / 15 invalid operations rejected by the intended constraint |
+| Docker image steps (without Docker) | build, migrations, seed, start, health: succeeded |
+| CI (GitHub Actions) | ✅ both jobs: checks and `docker compose up` |
 
-## Інтеграційні тести
+## Integration tests
 
-`npm run test:integration` — репозиторії на реальному PostgreSQL: тест створює
-чисту базу `task_tracker_test`, застосовує міграції й працює через ті самі
-TypeORM-репозиторії, що й застосунок.
+`npm run test:integration` runs the repositories against a real PostgreSQL:
+the test creates a clean `task_tracker_test` database, applies the migrations
+and uses the same TypeORM repositories as the app.
 
-| Тест | Що перевіряє |
+| Test | What it checks |
 | --- | --- |
-| users › stores email in lower case… | email зберігається в нижньому регістрі, пошук не залежить від регістру |
-| users › rejects a duplicate email | дубль email → `ConflictError EMAIL_TAKEN` |
-| users › loads many users in one call | `findByIds`: один запит, дублікати й невідомі id відкидаються |
-| users › deactivates once | повторна деактивація повертає `false` |
-| projects › creates a project with the owner as manager | проєкт і членство власника створюються в одній транзакції |
-| projects › lists only the member's projects… | список лише проєктів користувача, архівні приховані без прапорця |
+| users › stores email in lower case… | email is stored lower-cased, lookup ignores case |
+| users › rejects a duplicate email | a duplicate email → `ConflictError EMAIL_TAKEN` |
+| users › loads many users in one call | `findByIds`: one query, duplicates and unknown ids are skipped |
+| users › deactivates once | deactivating twice returns `false` |
+| projects › creates a project with the owner as manager | the project and the owner's membership are created in one transaction |
+| projects › lists only the member's projects… | only the user's projects; archived ones are hidden without the flag |
 | projects › rejects a duplicate member and removing the owner | `ALREADY_MEMBER`, `OWNER_CANNOT_LEAVE` |
-| projects › transfers ownership only to a member | невідомий користувач і не-учасник → `NEW_OWNER_NOT_MEMBER`; новий власник стає manager |
-| tasks › requires the assignee to be a project member | виконавець не з проєкту → `BusinessRuleError` |
-| tasks › unassigns the tasks of a removed member | видалення учасника скидає лише `assignee_id`, задача лишається в проєкті |
-| tasks › filters by status, assignee and overdue | фільтри задач, у т. ч. «прострочені» без `done` / `cancelled` |
-| comments and attachments › … | порядок коментарів, точність `bigint` (5 ГБ), каскадне видалення з задачею |
+| projects › transfers ownership only to a member | an unknown user or a non-member → `NEW_OWNER_NOT_MEMBER`; the new owner becomes a manager |
+| tasks › requires the assignee to be a project member | an assignee outside the project → `BusinessRuleError` |
+| tasks › unassigns the tasks of a removed member | removing a member clears only `assignee_id`; the task stays in the project |
+| tasks › filters by status, assignee and overdue | task filters, including “overdue” excluding `done` / `cancelled` |
+| comments and attachments › … | comment order, `bigint` precision (5 GB), cascade delete with the task |
 
-## Обмеження бази даних
+## Database constraints
 
-Перевірено вручну в psql, у транзакції з `ROLLBACK`.
+Checked manually in psql, inside a transaction rolled back afterwards.
 
-**Відхилено (очікувано):** email у верхньому регістрі, дубль email, email без
-`@`, дубль учасника, роль `owner`, виконавець не з проєкту, видалення
-членства власника, передача власності не-учаснику, проєкт без членства
-власника, порожній заголовок задачі, порожній коментар, неправильний MIME-тип,
-від'ємний розмір файлу, дубль `storage_key`, видалення користувача з
-авторством (`RESTRICT`).
+**Rejected as expected:** upper-case email, duplicate email, email without
+`@`, duplicate member, role `owner`, assignee outside the project, deleting the
+owner's membership, transferring ownership to a non-member, a project without
+the owner's membership, blank task title, blank comment, invalid MIME type,
+negative file size, duplicate `storage_key`, deleting a user with authorship
+(`RESTRICT`).
 
-**Каскади:** видалення учасника обнуляє `assignee_id` і зберігає
-`project_id`; видалення проєкту видаляє учасників, задачі, коментарі й файли.
+**Cascades:** removing a member clears `assignee_id` and keeps `project_id`;
+deleting a project deletes its members, tasks, comments and files.
 
-## Контракт API
+## API contract
 
-Перевірено запитами до запущеного API (сервіси — заглушки, тому перевіряється
-все, що відбувається до них).
+Checked with requests to the running API (services are stubs, so everything up
+to them is checked).
 
-| Сценарій | Відповідь |
+| Scenario | Response |
 | --- | --- |
-| Тіло з помилками, зайві поля | `400 VALIDATION_FAILED` з `details` по кожному полю |
-| Невалідний UUID у шляху | `400 VALIDATION_FAILED` |
-| `pageSize=500`, `page=1e21` | `400` (межі 100 і 10 000) |
-| `status: null`, `priority: null`, `role: null` | `400` (колонки `NOT NULL`) |
-| `dueDate: true`, `0`, `"2026-12-20"` | `400`, потрібна повна ISO 8601 date-time |
-| `?overdue=yes` | `400`, булеві параметри строгі |
-| PATCH з одним полем | у DTO лише надіслане поле |
-| Запит без `Authorization` | `401 UNAUTHORIZED` |
-| 6-та спроба входу за хвилину | `429 TOO_MANY_REQUESTS`, `Retry-After: 60` |
-| Завантаження без файлу / порожній файл / два файли | `400 FILE_REQUIRED` / `FILE_EMPTY` / `400` |
-| Файл понад 25 МБ | `413` |
-| Невідомий маршрут | `404` у форматі `ErrorResponseDto` |
-| Коректний запит | `501 NOT_IMPLEMENTED` після валідації |
+| Invalid body, unknown fields | `400 VALIDATION_FAILED` with `details` per field |
+| Invalid UUID in the path | `400 VALIDATION_FAILED` |
+| `pageSize=500`, `page=1e21` | `400` (limits 100 and 10,000) |
+| `status: null`, `priority: null`, `role: null` | `400` (`NOT NULL` columns) |
+| `dueDate: true`, `0`, `"2026-12-20"` | `400`, a full ISO 8601 date-time is required |
+| `?overdue=yes` | `400`, boolean parameters are strict |
+| PATCH with one field | the DTO holds only the field that was sent |
+| Request without `Authorization` | `401 UNAUTHORIZED` |
+| 6th sign-in attempt within a minute | `429 TOO_MANY_REQUESTS`, `Retry-After: 60` |
+| Upload with no file / an empty file / two files | `400 FILE_REQUIRED` / `FILE_EMPTY` / `400` |
+| File over 25 MB | `413` |
+| Unknown route | `404` in the `ErrorResponseDto` format |
+| Valid request | `501 NOT_IMPLEMENTED` after validation |
 
-Swagger UI перевірено в браузері: усі ендпоінти, параметри з прикладами з
-seed, необов'язкові параметри не позначені як required, приклади помилок
-збігаються з реальними відповідями.
+Swagger UI was checked in a browser: every endpoint, parameters with examples
+from the seed, optional parameters not marked as required, error examples that
+match the real responses.
 
-## Рев'ю та ручне тестування
+## Reviews and manual testing
 
-Проєкт пройшов кілька незалежних рев'ю (відповідність завданню, архітектура й
-код, документація з погляду фронтенду) і ручне тестування API під усіма
-тестовими користувачами. Знайдене виправлено:
+The project went through several independent reviews (assignment compliance,
+architecture and code, documentation from a frontend developer's point of
+view) and manual API testing as every seeded user. Findings and fixes:
 
-| Знахідка | Виправлення |
+| Finding | Fix |
 | --- | --- |
-| Передача власності неіснуючому користувачу давала 500 | мапінг `fk_projects_owner_id` → 422, тест |
-| `page` без верхньої межі переповнював `OFFSET` (500) | `@Max(10 000)` |
-| `null` проходив валідацію для `NOT NULL` полів | `@ValidateIf` замість `@IsOptional` |
-| PATCH містив `undefined` для ненадісланих полів | `useDefineForClassFields: false` |
-| Документація обіцяла 401, якого не було | guard перевіряє заголовок Bearer |
-| Контракт обіцяв дані, яких не надають репозиторії | контракт звужено; додано `findByIds` проти N+1 |
-| Власність можна було передати viewer | новий власник автоматично стає manager |
-| Задачу можна було призначити viewer | `ASSIGNEE_IS_VIEWER` (422) |
-| Немає захисту від перебору пароля | 5 спроб на хвилину для IP + email |
-| Порожні файли приймалися; список файлів без пагінації | `FILE_EMPTY`; список як усі інші |
-| `required` у необов'язкових query-параметрах, порожні описи відповідей | виправлено в Swagger |
+| Transferring ownership to an unknown user returned 500 | `fk_projects_owner_id` mapped to 422, with a test |
+| `page` had no upper bound and overflowed `OFFSET` (500) | `@Max(10 000)` |
+| `null` passed validation for `NOT NULL` fields | `@ValidateIf` instead of `@IsOptional` |
+| PATCH DTOs carried `undefined` for fields that weren't sent | `useDefineForClassFields: false` |
+| The docs promised a 401 that never happened | a guard checks the Bearer header |
+| The contract promised data the repositories couldn't provide | contract narrowed; `findByIds` added against N+1 |
+| Ownership could be transferred to a viewer | the new owner becomes a manager automatically |
+| A task could be assigned to a viewer | `ASSIGNEE_IS_VIEWER` (422) |
+| No protection against password guessing | 5 attempts per minute per IP and email |
+| Empty files were accepted; the attachment list had no paging | `FILE_EMPTY`; paged like every other list |
+| `required` on optional query parameters, empty response descriptions | fixed in Swagger |
 
-Свідомо залишено (див. README, «Обмеження»): довільні переходи статусів (у
-завданні немає схеми), передача власності в архівному проєкті, порядок
-перевірок `400` → `403`.
+Kept on purpose (see the README, “Limitations and assumptions”): any status
+transition is allowed (the assignment has no workflow), ownership can be
+transferred in an archived project, and `400` comes before `403`.
 
 ## Docker
 
-Без встановленого Docker кроки образу відтворено вручну в чистій директорії:
-`npm ci` → `npm run build` → `npm prune --omit=dev` → entrypoint зі змінними
-як у `docker-compose.yml` на порожній базі. Результат: міграцію застосовано,
-seed завантажено, `/health`, `/ready` і `/docs` відповідають. Повторний старт:
-«No migrations are pending», seed нічого не дублює.
+Without Docker installed locally, the image steps were reproduced by hand in a
+clean directory: `npm ci` → `npm run build` → `npm prune --omit=dev` → the
+entrypoint with the same variables as `docker-compose.yml` on an empty
+database. Result: the migration was applied, the seed loaded, and `/health`,
+`/ready` and `/docs` answered. A second start reported “No migrations are
+pending” and the seed inserted nothing.
 
-Повна перевірка `docker compose up --build` виконується в CI (job `docker`):
-стек піднімається до healthy-стану, `/ready` відповідає `ok`, OpenAPI містить
-31 операцію, seed завантажив 4 користувачів, валідація повертає `400`.
+The full `docker compose up --build` check runs in CI (the `docker` job): the
+stack becomes healthy, `/ready` answers `ok`, the OpenAPI document has 31
+operations, the seed loaded 4 users, and validation answers `400`.
 
-Перший запуск у CI виявив помилку, яку без Docker не відтворити: healthcheck
-звертався до `localhost`, що в Alpine резолвиться в IPv6 `::1`, а API слухає
-IPv4. Виправлено на `127.0.0.1`; після цього обидва job-и проходять.
+The first CI run caught a bug that can't be reproduced without Docker: the
+health check called `localhost`, which resolves to IPv6 `::1` in Alpine, while
+the API listens on IPv4. Changed to `127.0.0.1`; both jobs pass since.
