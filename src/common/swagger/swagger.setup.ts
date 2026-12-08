@@ -57,7 +57,7 @@ function describeSuccessResponses(document: OpenAPIObject): void {
   }
 }
 
-export function setupSwagger(app: INestApplication): void {
+export function buildOpenApiDocument(app: INestApplication): OpenAPIObject {
   const config = new DocumentBuilder()
     .setTitle('Engineering Task Tracker API')
     .setDescription(API_DESCRIPTION)
@@ -83,28 +83,28 @@ export function setupSwagger(app: INestApplication): void {
     .addTag('Docs', 'This OpenAPI document. No authentication.')
     .build();
 
-  const documentFactory = () => {
-    const document = SwaggerModule.createDocument(app, config, {
-      operationIdFactory: (controllerKey, methodKey) => {
-        const resource = controllerKey.replace(/Controller$/, '');
-        return `${resource.charAt(0).toLowerCase()}${resource.slice(1)}_${methodKey}`;
-      },
-    });
-    describePathIds(document);
-    describeSuccessResponses(document);
-    // Served outside Nest's router, so it isn't picked up automatically.
-    document.paths[`/${DOCS_PATH}/json`] = {
-      get: {
-        tags: ['Docs'],
-        summary: 'This OpenAPI document (JSON)',
-        operationId: 'docs_json',
-        responses: { '200': { description: 'OpenAPI 3 document.' } },
-      },
-    };
-    return document;
+  const document = SwaggerModule.createDocument(app, config, {
+    operationIdFactory: (controllerKey, methodKey) => {
+      const resource = controllerKey.replace(/Controller$/, '');
+      return `${resource.charAt(0).toLowerCase()}${resource.slice(1)}_${methodKey}`;
+    },
+  });
+  describePathIds(document);
+  describeSuccessResponses(document);
+  // Served outside Nest's router, so it isn't picked up automatically.
+  document.paths[`/${DOCS_PATH}/json`] = {
+    get: {
+      tags: ['Docs'],
+      summary: 'This OpenAPI document (JSON)',
+      operationId: 'docs_json',
+      responses: { '200': { description: 'OpenAPI 3 document.' } },
+    },
   };
+  return document;
+}
 
-  SwaggerModule.setup(DOCS_PATH, app, documentFactory, {
+export function setupSwagger(app: INestApplication): void {
+  SwaggerModule.setup(DOCS_PATH, app, () => buildOpenApiDocument(app), {
     jsonDocumentUrl: `${DOCS_PATH}/json`,
     yamlDocumentUrl: `${DOCS_PATH}/yaml`,
     customSiteTitle: 'Engineering Task Tracker API',

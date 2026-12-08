@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import helmet from 'helmet';
 import { ApiExceptionFilter } from './common/http/exception.filter.js';
+import { applyGlobalPrefix } from './common/http/global-prefix.js';
 import { validationExceptionFactory } from './common/http/validation.js';
 import { setupSwagger, DOCS_PATH } from './common/swagger/swagger.setup.js';
 import { AppModule } from './app.module.js';
@@ -23,7 +24,7 @@ async function bootstrap() {
     app.enableCors({ origin: corsOrigins });
   }
 
-  app.setGlobalPrefix('api', { exclude: ['health', 'ready'] });
+  applyGlobalPrefix(app);
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
