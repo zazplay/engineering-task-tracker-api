@@ -1,4 +1,4 @@
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import {
   IsBoolean,
@@ -30,7 +30,9 @@ export class TaskDto {
   title: string;
   /** @example "Live and wind loads for the main span." */
   description: string | null;
+  @ApiProperty({ enum: TaskStatus, enumName: 'TaskStatus' })
   status: TaskStatus;
+  @ApiProperty({ enum: TaskPriority, enumName: 'TaskPriority' })
   priority: TaskPriority;
   reporter: UserSummaryDto;
   /** `null` while unassigned. */
@@ -60,11 +62,13 @@ export class CreateTaskDto {
   description?: string | null;
 
   /** Defaults to `todo`. */
+  @ApiPropertyOptional({ enum: TaskStatus, enumName: 'TaskStatus' })
   @ValidateIf((_, value) => value !== undefined)
   @IsEnum(TaskStatus)
   status?: TaskStatus;
 
   /** Defaults to `medium`. */
+  @ApiPropertyOptional({ enum: TaskPriority, enumName: 'TaskPriority' })
   @ValidateIf((_, value) => value !== undefined)
   @IsEnum(TaskPriority)
   priority?: TaskPriority;
@@ -105,11 +109,13 @@ export class UpdateTaskDto {
   description?: string | null;
 
   /** @example "in_review" */
+  @ApiPropertyOptional({ enum: TaskStatus, enumName: 'TaskStatus' })
   @ValidateIf((_, value) => value !== undefined)
   @IsEnum(TaskStatus)
   status?: TaskStatus;
 
   /** @example "high" */
+  @ApiPropertyOptional({ enum: TaskPriority, enumName: 'TaskPriority' })
   @ValidateIf((_, value) => value !== undefined)
   @IsEnum(TaskPriority)
   priority?: TaskPriority;
@@ -133,6 +139,7 @@ export class UpdateTaskDto {
 export class TasksQueryDto extends PaginationQueryDto {
   @ApiPropertyOptional({
     enum: TaskStatus,
+    enumName: 'TaskStatus',
     isArray: true,
     description: 'Repeat or comma-separate: `status=todo&status=in_progress`.',
   })
@@ -169,7 +176,11 @@ export class TasksQueryDto extends PaginationQueryDto {
 }
 
 export class MyTasksQueryDto extends PaginationQueryDto {
-  @ApiPropertyOptional({ enum: TaskStatus, isArray: true })
+  @ApiPropertyOptional({
+    enum: TaskStatus,
+    enumName: 'TaskStatus',
+    isArray: true,
+  })
   @IsOptional()
   @ToArray()
   @IsEnum(TaskStatus, { each: true })

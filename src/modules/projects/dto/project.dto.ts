@@ -26,6 +26,7 @@ export class ProjectDto {
   description: string | null;
   owner: UserSummaryDto;
   /** Role of the current user in this project. */
+  @ApiProperty({ enum: ProjectRole, enumName: 'ProjectRole' })
   myRole: ProjectRole;
   /** Archived projects are read-only; `null` while active. */
   @ApiProperty({ type: Date, nullable: true, example: null })
